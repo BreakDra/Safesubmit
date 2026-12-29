@@ -1,0 +1,13 @@
+PASS CSP có default-src và không unsafe-inline 
+PASS X-Content-Type-Options: nosniff 
+PASS X-Frame-Options: DENY 
+PASS Cache-Control: no-store 
+PASS ẩn danh /export → 401 (nhận 401)
+PASS ẩn danh /admin/users → 401 (nhận 401)
+PASS ẩn danh /submission/1 → 401 (nhận 401)
+PASS ẩn danh /search?q=a → 401 (nhận 401)
+PASS ẩn danh /notify?tpl=x → 401 (nhận 401)
+PASS SQLi đăng nhập không vượt qua → 401 (nhận 401)
+PASS trang 404 không lộ traceback (nhận 404)
+PASS POST thiếu CSRF → 400 (nhận 400)
+DAST-lite: 12/12 đạt

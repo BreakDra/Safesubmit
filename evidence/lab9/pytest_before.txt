@@ -1,0 +1,88 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 3 items
+
+tests/test_lab9_ops.py::test_cli_roundtrip FAILED                        [ 33%]
+tests/test_lab9_ops.py::test_cli_rejects_weak_password FAILED            [ 66%]
+tests/test_lab9_ops.py::test_cli_export_refuses_overwrite_and_is_private FAILED [100%]
+
+================================== FAILURES ===================================
+_____________________________ test_cli_roundtrip ______________________________
+
+cli = <function cli.<locals>.run at 0x0000024308455080>
+tmp_path = WindowsPath('C:/Users/Admin/AppData/Local/Temp/pytest-of-Admin/pytest-32/test_cli_roundtrip0')
+
+    def test_cli_roundtrip(cli, tmp_path):
+>       cli("init-db")
+
+tests\test_lab9_ops.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+check = True, args = ('init-db',), extra = {}
+
+    def run(*args, check=True, **extra):
+        r = subprocess.run([sys.executable, str(TREE / "ssctl.py"), *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env=dict(envv, **extra), cwd=tmp_path)
+        if check:
+>           assert r.returncode == 0, r.stderr
+E           AssertionError: C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe: can't open file 'C:\\Users\\Admin\\AppData\\Local\\Temp\\claude\\s\\057787471801\\scratchpad\\v0wt\\ssctl.py': [Errno 2] No such file or directory
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', 'C:\\Users\\Admin\\AppData\\Local\\Temp\\claude\\s\\057787471801\\scratchpad\\v0wt\\ssctl.py', 'init-db'], returncode=2, stdout='', stderr="C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe: can't open file 'C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\057787471801\\\\scratchpad\\\\v0wt\\\\ssctl.py': [Errno 2] No such file or directory\n").returncode
+
+tests\test_lab9_ops.py:22: AssertionError
+_______________________ test_cli_rejects_weak_password ________________________
+
+cli = <function cli.<locals>.run at 0x00000243084B1940>
+
+    def test_cli_rejects_weak_password(cli):
+>       cli("init-db")
+
+tests\test_lab9_ops.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+check = True, args = ('init-db',), extra = {}
+
+    def run(*args, check=True, **extra):
+        r = subprocess.run([sys.executable, str(TREE / "ssctl.py"), *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env=dict(envv, **extra), cwd=tmp_path)
+        if check:
+>           assert r.returncode == 0, r.stderr
+E           AssertionError: C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe: can't open file 'C:\\Users\\Admin\\AppData\\Local\\Temp\\claude\\s\\057787471801\\scratchpad\\v0wt\\ssctl.py': [Errno 2] No such file or directory
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', 'C:\\Users\\Admin\\AppData\\Local\\Temp\\claude\\s\\057787471801\\scratchpad\\v0wt\\ssctl.py', 'init-db'], returncode=2, stdout='', stderr="C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe: can't open file 'C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\057787471801\\\\scratchpad\\\\v0wt\\\\ssctl.py': [Errno 2] No such file or directory\n").returncode
+
+tests\test_lab9_ops.py:22: AssertionError
+______________ test_cli_export_refuses_overwrite_and_is_private _______________
+
+cli = <function cli.<locals>.run at 0x00000243084B1BC0>
+tmp_path = WindowsPath('C:/Users/Admin/AppData/Local/Temp/pytest-of-Admin/pytest-32/test_cli_export_refuses_overwr0')
+
+    def test_cli_export_refuses_overwrite_and_is_private(cli, tmp_path):
+>       cli("init-db")
+
+tests\test_lab9_ops.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+check = True, args = ('init-db',), extra = {}
+
+    def run(*args, check=True, **extra):
+        r = subprocess.run([sys.executable, str(TREE / "ssctl.py"), *args], capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           env=dict(envv, **extra), cwd=tmp_path)
+        if check:
+>           assert r.returncode == 0, r.stderr
+E           AssertionError: C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe: can't open file 'C:\\Users\\Admin\\AppData\\Local\\Temp\\claude\\s\\057787471801\\scratchpad\\v0wt\\ssctl.py': [Errno 2] No such file or directory
+E             
+E           assert 2 == 0
+E            +  where 2 = CompletedProcess(args=['C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe', 'C:\\Users\\Admin\\AppData\\Local\\Temp\\claude\\s\\057787471801\\scratchpad\\v0wt\\ssctl.py', 'init-db'], returncode=2, stdout='', stderr="C:\\Users\\Admin\\AppData\\Local\\Programs\\Python\\Python313\\python.exe: can't open file 'C:\\\\Users\\\\Admin\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\s\\\\057787471801\\\\scratchpad\\\\v0wt\\\\ssctl.py': [Errno 2] No such file or directory\n").returncode
+
+tests\test_lab9_ops.py:22: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_lab9_ops.py::test_cli_roundtrip - AssertionError: C:\Users\...
+FAILED tests/test_lab9_ops.py::test_cli_rejects_weak_password - AssertionErro...
+FAILED tests/test_lab9_ops.py::test_cli_export_refuses_overwrite_and_is_private
+============================== 3 failed in 0.41s ==============================

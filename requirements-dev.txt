@@ -1,4 +1,4 @@
-# Công cụ cho các lab (cài khi cần): kiểm thử, SAST, quản lý phụ thuộc
+# Công cụ cho các lab (cài khi cần): kiểm thử, SAST, quản lý phụ thuộc. Không dùng trong image.
 pytest
 hypothesis
 bandit

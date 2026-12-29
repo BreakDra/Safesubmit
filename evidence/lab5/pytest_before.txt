@@ -1,0 +1,773 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 50 items
+
+tests/test_lab5_access.py::test_access_matrix[student-GET-/submission/{own}-200] PASSED [  2%]
+tests/test_lab5_access.py::test_access_matrix[student-GET-/submission/{other}-404] FAILED [  4%]
+tests/test_lab5_access.py::test_access_matrix[student-GET-/download/{own}-200] FAILED [  6%]
+tests/test_lab5_access.py::test_access_matrix[student-GET-/download/{other}-404] PASSED [  8%]
+tests/test_lab5_access.py::test_access_matrix[student-POST-/grade/{own}-403] PASSED [ 10%]
+tests/test_lab5_access.py::test_access_matrix[student-GET-/export-403] PASSED [ 12%]
+tests/test_lab5_access.py::test_access_matrix[student-GET-/backup-403] FAILED [ 14%]
+tests/test_lab5_access.py::test_access_matrix[student-POST-/import-403] PASSED [ 16%]
+tests/test_lab5_access.py::test_access_matrix[student-GET-/search?q=a-403] FAILED [ 18%]
+tests/test_lab5_access.py::test_access_matrix[student-GET-/admin/users-403] FAILED [ 20%]
+tests/test_lab5_access.py::test_access_matrix[teacher-GET-/submission/{own}-200] PASSED [ 22%]
+tests/test_lab5_access.py::test_access_matrix[teacher-GET-/download/{own}-200] FAILED [ 24%]
+tests/test_lab5_access.py::test_access_matrix[teacher2-GET-/submission/{own}-404] FAILED [ 26%]
+tests/test_lab5_access.py::test_access_matrix[teacher2-GET-/download/{own}-404] PASSED [ 28%]
+tests/test_lab5_access.py::test_access_matrix[teacher2-POST-/grade/{own}-404] FAILED [ 30%]
+tests/test_lab5_access.py::test_access_matrix[teacher-POST-/submit/{aid}-403] FAILED [ 32%]
+tests/test_lab5_access.py::test_access_matrix[teacher-GET-/admin/audit-403] FAILED [ 34%]
+tests/test_lab5_access.py::test_access_matrix[admin-GET-/submission/{own}-403] FAILED [ 36%]
+tests/test_lab5_access.py::test_access_matrix[admin-GET-/export-403] PASSED [ 38%]
+tests/test_lab5_access.py::test_access_matrix[admin-GET-/admin/users-200] FAILED [ 40%]
+tests/test_lab5_access.py::test_access_matrix[admin-GET-/admin/audit-200] FAILED [ 42%]
+tests/test_lab5_access.py::test_access_matrix[anon-GET-/submission/{own}-401] FAILED [ 44%]
+tests/test_lab5_access.py::test_access_matrix[anon-GET-/export-401] FAILED [ 46%]
+tests/test_lab5_access.py::test_access_matrix[anon-GET-/search?q=a-401] FAILED [ 48%]
+tests/test_lab5_access.py::test_access_matrix[anon-GET-/admin/users-401] FAILED [ 50%]
+tests/test_lab5_access.py::test_access_matrix[anon-GET-/download/{own}-401] FAILED [ 52%]
+tests/test_lab5_access.py::test_v03_password_not_md5 FAILED              [ 54%]
+tests/test_lab5_access.py::test_v03_weak_password_rejected[short] FAILED [ 56%]
+tests/test_lab5_access.py::test_v03_weak_password_rejected[aaaaaaaaaaa] FAILED [ 58%]
+tests/test_lab5_access.py::test_v03_weak_password_rejected[password1234] FAILED [ 60%]
+tests/test_lab5_access.py::test_v03_weak_password_rejected[pw3] FAILED   [ 62%]
+tests/test_lab5_access.py::test_register_bad_username_rejected[ad\nmin] FAILED [ 64%]
+tests/test_lab5_access.py::test_register_bad_username_rejected[../etc] FAILED [ 66%]
+tests/test_lab5_access.py::test_register_bad_username_rejected[a b] FAILED [ 68%]
+tests/test_lab5_access.py::test_register_bad_username_rejected[ab] FAILED [ 70%]
+tests/test_lab5_access.py::test_register_bad_username_rejected[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] FAILED [ 72%]
+tests/test_lab5_access.py::test_register_bad_username_rejected[<script>] FAILED [ 74%]
+tests/test_lab5_access.py::test_login_error_is_generic PASSED            [ 76%]
+tests/test_lab5_access.py::test_login_throttled_after_failures FAILED    [ 78%]
+tests/test_lab5_access.py::test_legacy_md5_hash_is_upgraded_on_login FAILED [ 80%]
+tests/test_lab5_access.py::test_v11_session_cleared_on_login FAILED      [ 82%]
+tests/test_lab5_access.py::test_v11_cookie_flags FAILED                  [ 84%]
+tests/test_lab5_access.py::test_v11_secure_cookie_default FAILED         [ 86%]
+tests/test_lab5_access.py::test_v11_secret_key_required_and_not_default FAILED [ 88%]
+tests/test_lab5_access.py::test_v06_post_without_csrf_rejected FAILED    [ 90%]
+tests/test_lab5_access.py::test_logout_ends_session FAILED               [ 92%]
+tests/test_lab5_access.py::test_deactivated_user_loses_session FAILED    [ 94%]
+tests/test_lab5_access.py::test_admin_creates_user_with_valid_role_only FAILED [ 96%]
+tests/test_lab5_access.py::test_password_reset_flow_single_use FAILED    [ 98%]
+tests/test_lab5_access.py::test_audit_log_records_security_events FAILED [100%]
+
+================================== FAILURES ===================================
+___________ test_access_matrix[student-GET-/submission/{other}-404] ___________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EAE7D90>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'student', method = 'GET', tpl = '/submission/{other}', want = 404
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 200 == 404
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_____________ test_access_matrix[student-GET-/download/{own}-200] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EBF4B90>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'student', method = 'GET', tpl = '/download/{own}', want = 200
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 404 == 200
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_________________ test_access_matrix[student-GET-/backup-403] _________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC81040>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'student', method = 'GET', tpl = '/backup', want = 403
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 404 == 403
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_______________ test_access_matrix[student-GET-/search?q=a-403] _______________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EBBA350>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'student', method = 'GET', tpl = '/search?q=a', want = 403
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 200 == 403
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+______________ test_access_matrix[student-GET-/admin/users-403] _______________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EBB9D50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'student', method = 'GET', tpl = '/admin/users', want = 403
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 404 == 403
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_____________ test_access_matrix[teacher-GET-/download/{own}-200] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC696D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'teacher', method = 'GET', tpl = '/download/{own}', want = 200
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 404 == 200
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+___________ test_access_matrix[teacher2-GET-/submission/{own}-404] ____________
+
+world = namespace(env=<conftest.Env object at 0x000001C83ECB7770>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'teacher2', method = 'GET', tpl = '/submission/{own}', want = 404
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 200 == 404
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_____________ test_access_matrix[teacher2-POST-/grade/{own}-404] ______________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC92F70>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'teacher2', method = 'POST', tpl = '/grade/{own}', want = 404
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 200 == 404
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_____________ test_access_matrix[teacher-POST-/submit/{aid}-403] ______________
+
+world = namespace(env=<conftest.Env object at 0x000001C83ECADA90>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'teacher', method = 'POST', tpl = '/submit/{aid}', want = 403
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 400 == 403
+E        +  where 400 = <WrapperTestResponse streamed [400 BAD REQUEST]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+______________ test_access_matrix[teacher-GET-/admin/audit-403] _______________
+
+world = namespace(env=<conftest.Env object at 0x000001C83ECAE150>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'teacher', method = 'GET', tpl = '/admin/audit', want = 403
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 404 == 403
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_____________ test_access_matrix[admin-GET-/submission/{own}-403] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC30D60>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'admin', method = 'GET', tpl = '/submission/{own}', want = 403
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 200 == 403
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_______________ test_access_matrix[admin-GET-/admin/users-200] ________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83ED2C0F0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'admin', method = 'GET', tpl = '/admin/users', want = 200
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 404 == 200
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_______________ test_access_matrix[admin-GET-/admin/audit-200] ________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83ED2F070>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'admin', method = 'GET', tpl = '/admin/audit', want = 200
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 404 == 200
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+_____________ test_access_matrix[anon-GET-/submission/{own}-401] ______________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC3A210>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'anon', method = 'GET', tpl = '/submission/{own}', want = 401
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 200 == 401
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+__________________ test_access_matrix[anon-GET-/export-401] ___________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC4B5D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'anon', method = 'GET', tpl = '/export', want = 401
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 403 == 401
+E        +  where 403 = <WrapperTestResponse streamed [403 FORBIDDEN]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+________________ test_access_matrix[anon-GET-/search?q=a-401] _________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC23DD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'anon', method = 'GET', tpl = '/search?q=a', want = 401
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 200 == 401
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+________________ test_access_matrix[anon-GET-/admin/users-401] ________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC4BBD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'anon', method = 'GET', tpl = '/admin/users', want = 401
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+______________ test_access_matrix[anon-GET-/download/{own}-401] _______________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EBDAA50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+role = 'anon', method = 'GET', tpl = '/download/{own}', want = 401
+
+    @pytest.mark.parametrize("role,method,tpl,want", MATRIX)
+    def test_access_matrix(world, role, method, tpl, want):
+        env = world.env
+        c = env.client() if role == "anon" else env.login(USERS[role])
+        url = tpl.format(own=world.own, other=world.other, aid=world.aid)
+        if method == "GET":
+            r = env.get(c, url)
+        else:
+            r = env.post(c, url, {"score": "1", "feedback": "", "version": "0"})
+>       assert r.status_code == want
+E       assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:49: AssertionError
+__________________________ test_v03_password_not_md5 __________________________
+
+env = <conftest.Env object at 0x000001C83EBD9550>
+
+    def test_v03_password_not_md5(env):
+        env.post(env.client(), "/register", {"name": "carol", "pw": PW})
+        h = env.pw_hash_of("carol")
+>       assert not re.fullmatch(r"[0-9a-f]{32}", h) and len(h) > 50
+E       AssertionError: assert (not <re.Match object; span=(0, 32), match='9cc2ae8a1ba7a93da39b46fc1019c481'>)
+E        +  where <re.Match object; span=(0, 32), match='9cc2ae8a1ba7a93da39b46fc1019c481'> = <function fullmatch at 0x000001C83AFF07C0>('[0-9a-f]{32}', '9cc2ae8a1ba7a93da39b46fc1019c481')
+E        +    where <function fullmatch at 0x000001C83AFF07C0> = re.fullmatch
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:55: AssertionError
+___________________ test_v03_weak_password_rejected[short] ____________________
+
+env = <conftest.Env object at 0x000001C83EDB4050>, pw = 'short'
+
+    @pytest.mark.parametrize("pw", ["short", "a" * 11, "password1234", "x" * 200])
+    def test_v03_weak_password_rejected(env, pw):
+>       assert env.post(env.client(), "/register", {"name": "dave", "pw": pw}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': 'dave', 'pw': 'short'})
+E        +      where post = <conftest.Env object at 0x000001C83EDB4050>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83EDB4050>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:60: AssertionError
+________________ test_v03_weak_password_rejected[aaaaaaaaaaa] _________________
+
+env = <conftest.Env object at 0x000001C83EDB4ED0>, pw = 'aaaaaaaaaaa'
+
+    @pytest.mark.parametrize("pw", ["short", "a" * 11, "password1234", "x" * 200])
+    def test_v03_weak_password_rejected(env, pw):
+>       assert env.post(env.client(), "/register", {"name": "dave", "pw": pw}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': 'dave', 'pw': 'aaaaaaaaaaa'})
+E        +      where post = <conftest.Env object at 0x000001C83EDB4ED0>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83EDB4ED0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:60: AssertionError
+________________ test_v03_weak_password_rejected[password1234] ________________
+
+env = <conftest.Env object at 0x000001C83EDB4C50>, pw = 'password1234'
+
+    @pytest.mark.parametrize("pw", ["short", "a" * 11, "password1234", "x" * 200])
+    def test_v03_weak_password_rejected(env, pw):
+>       assert env.post(env.client(), "/register", {"name": "dave", "pw": pw}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': 'dave', 'pw': 'password1234'})
+E        +      where post = <conftest.Env object at 0x000001C83EDB4C50>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83EDB4C50>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:60: AssertionError
+____________________ test_v03_weak_password_rejected[pw3] _____________________
+
+env = <conftest.Env object at 0x000001C83ED35450>
+pw = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+
+    @pytest.mark.parametrize("pw", ["short", "a" * 11, "password1234", "x" * 200])
+    def test_v03_weak_password_rejected(env, pw):
+>       assert env.post(env.client(), "/register", {"name": "dave", "pw": pw}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': 'dave', 'pw': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'})
+E        +      where post = <conftest.Env object at 0x000001C83ED35450>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83ED35450>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:60: AssertionError
+________________ test_register_bad_username_rejected[ad\nmin] _________________
+
+env = <conftest.Env object at 0x000001C83ED35050>, name = 'ad\nmin'
+
+    @pytest.mark.parametrize("name", ["ad\nmin", "../etc", "a b", "ab", "x" * 65, "<script>"])
+    def test_register_bad_username_rejected(env, name):
+>       assert env.post(env.client(), "/register", {"name": name, "pw": PW}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': 'ad\nmin', 'pw': 'correct horse battery staple'})
+E        +      where post = <conftest.Env object at 0x000001C83ED35050>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83ED35050>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:65: AssertionError
+_________________ test_register_bad_username_rejected[../etc] _________________
+
+env = <conftest.Env object at 0x000001C83EBD99D0>, name = '../etc'
+
+    @pytest.mark.parametrize("name", ["ad\nmin", "../etc", "a b", "ab", "x" * 65, "<script>"])
+    def test_register_bad_username_rejected(env, name):
+>       assert env.post(env.client(), "/register", {"name": name, "pw": PW}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': '../etc', 'pw': 'correct horse battery staple'})
+E        +      where post = <conftest.Env object at 0x000001C83EBD99D0>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83EBD99D0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:65: AssertionError
+__________________ test_register_bad_username_rejected[a b] ___________________
+
+env = <conftest.Env object at 0x000001C83EC234D0>, name = 'a b'
+
+    @pytest.mark.parametrize("name", ["ad\nmin", "../etc", "a b", "ab", "x" * 65, "<script>"])
+    def test_register_bad_username_rejected(env, name):
+>       assert env.post(env.client(), "/register", {"name": name, "pw": PW}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': 'a b', 'pw': 'correct horse battery staple'})
+E        +      where post = <conftest.Env object at 0x000001C83EC234D0>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83EC234D0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:65: AssertionError
+___________________ test_register_bad_username_rejected[ab] ___________________
+
+env = <conftest.Env object at 0x000001C83EDB4FD0>, name = 'ab'
+
+    @pytest.mark.parametrize("name", ["ad\nmin", "../etc", "a b", "ab", "x" * 65, "<script>"])
+    def test_register_bad_username_rejected(env, name):
+>       assert env.post(env.client(), "/register", {"name": name, "pw": PW}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': 'ab', 'pw': 'correct horse battery staple'})
+E        +      where post = <conftest.Env object at 0x000001C83EDB4FD0>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83EDB4FD0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:65: AssertionError
+_ test_register_bad_username_rejected[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] _
+
+env = <conftest.Env object at 0x000001C83EDB59D0>
+name = 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
+
+    @pytest.mark.parametrize("name", ["ad\nmin", "../etc", "a b", "ab", "x" * 65, "<script>"])
+    def test_register_bad_username_rejected(env, name):
+>       assert env.post(env.client(), "/register", {"name": name, "pw": PW}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx', 'pw': 'correct horse battery staple'})
+E        +      where post = <conftest.Env object at 0x000001C83EDB59D0>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83EDB59D0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:65: AssertionError
+________________ test_register_bad_username_rejected[<script>] ________________
+
+env = <conftest.Env object at 0x000001C83EC491D0>, name = '<script>'
+
+    @pytest.mark.parametrize("name", ["ad\nmin", "../etc", "a b", "ab", "x" * 65, "<script>"])
+    def test_register_bad_username_rejected(env, name):
+>       assert env.post(env.client(), "/register", {"name": name, "pw": PW}).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/register', {'name': '<script>', 'pw': 'correct horse battery staple'})
+E        +      where post = <conftest.Env object at 0x000001C83EC491D0>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83EC491D0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:65: AssertionError
+_____________________ test_login_throttled_after_failures _____________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC9B550>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_login_throttled_after_failures(world):
+        env = world.env
+        for _ in range(6):
+            env.post(env.client(), "/login", {"name": "stud1", "pw": "wrong-password-xx"})
+>       assert env.post(env.client(), "/login", {"name": "stud1", "pw": PW}).status_code == 429
+E       AssertionError: assert 200 == 429
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/login', {'name': 'stud1', 'pw': 'correct horse battery staple'})
+E        +      where post = <conftest.Env object at 0x000001C83EC9B550>.post
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x000001C83EC9B550>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:79: AssertionError
+__________________ test_legacy_md5_hash_is_upgraded_on_login __________________
+
+env = <conftest.Env object at 0x000001C83ED1A8D0>
+
+    def test_legacy_md5_hash_is_upgraded_on_login(env):
+        env.make_legacy_md5_user("oldtimer", PW)
+        assert env.login("oldtimer") is not None
+>       assert not re.fullmatch(r"[0-9a-f]{32}", env.pw_hash_of("oldtimer"))
+E       AssertionError: assert not <re.Match object; span=(0, 32), match='9cc2ae8a1ba7a93da39b46fc1019c481'>
+E        +  where <re.Match object; span=(0, 32), match='9cc2ae8a1ba7a93da39b46fc1019c481'> = <function fullmatch at 0x000001C83AFF07C0>('[0-9a-f]{32}', '9cc2ae8a1ba7a93da39b46fc1019c481')
+E        +    where <function fullmatch at 0x000001C83AFF07C0> = re.fullmatch
+E        +    and   '9cc2ae8a1ba7a93da39b46fc1019c481' = pw_hash_of('oldtimer')
+E        +      where pw_hash_of = <conftest.Env object at 0x000001C83ED1A8D0>.pw_hash_of
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:85: AssertionError
+______________________ test_v11_session_cleared_on_login ______________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC985D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v11_session_cleared_on_login(world):
+        env = world.env
+        c = env.client()
+        with c.session_transaction() as s:
+            s["attacker_planted"] = 1
+        env.post(c, "/login", {"name": "stud1", "pw": PW})
+        with c.session_transaction() as s:
+>           assert "attacker_planted" not in s
+E           AssertionError: assert 'attacker_planted' not in <SecureCookieSession {'attacker_planted': 1, 'name': 'stud1', 'role': 'student', 'uid': 4}>
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:95: AssertionError
+____________________________ test_v11_cookie_flags ____________________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83ED1A950>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v11_cookie_flags(world):
+        env = world.env
+        r = env.post(env.client(), "/login", {"name": "stud1", "pw": PW})
+        cookie = r.headers.get("Set-Cookie", "")
+>       assert "HttpOnly" in cookie and "SameSite=" in cookie
+E       AssertionError: assert ('HttpOnly' in 'session=eyJuYW1lIjoic3R1ZDEiLCJyb2xlIjoic3R1ZGVudCIsInVpZCI6NH0.azO3jA.xfXDBraUQqKvPWEUTKIkqQKwmhw; HttpOnly; Path=/' and 'SameSite=' in 'session=eyJuYW1lIjoic3R1ZDEiLCJyb2xlIjoic3R1ZGVudCIsInVpZCI6NH0.azO3jA.xfXDBraUQqKvPWEUTKIkqQKwmhw; HttpOnly; Path=/')
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:102: AssertionError
+_______________________ test_v11_secure_cookie_default ________________________
+
+env = <conftest.Env object at 0x000001C83EDB2CD0>
+
+    def test_v11_secure_cookie_default(env):
+>       assert env.default_config_app().config["SESSION_COOKIE_SECURE"] is True
+E       assert False is True
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:106: AssertionError
+________________ test_v11_secret_key_required_and_not_default _________________
+
+env = <conftest.Env object at 0x000001C83EDB1150>
+
+    def test_v11_secret_key_required_and_not_default(env):
+>       with pytest.raises(Exception):
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE Exception
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:110: Failed
+_____________________ test_v06_post_without_csrf_rejected _____________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC9BED0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v06_post_without_csrf_rejected(world):
+        env = world.env
+        t = env.login("teach1")
+>       assert env.post(t, "/grade/%d" % world.own, {"score": "10", "feedback": "", "version": "0"}, csrf=False).status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, ('/grade/%d' % 1), {'score': '10', 'feedback': '', 'version': '0'}, csrf=False)
+E        +      where post = <conftest.Env object at 0x000001C83EC9BED0>.post
+E        +      and   1 = namespace(env=<conftest.Env object at 0x000001C83EC9BED0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).own
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:118: AssertionError
+__________________________ test_logout_ends_session ___________________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC998D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_logout_ends_session(world):
+        env = world.env
+        c = env.login("stud1")
+>       assert env.post(c, "/logout").status_code in (200, 302, 303)
+E       AssertionError: assert 404 in (200, 302, 303)
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/logout')
+E        +      where post = <conftest.Env object at 0x000001C83EC998D0>.post
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:127: AssertionError
+_____________________ test_deactivated_user_loses_session _____________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC49CD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_deactivated_user_loses_session(world):
+        env = world.env
+        stud = env.login("stud1")
+        adm = env.login("admin1")
+>       assert env.post(adm, "/admin/users/%d/active" % world.s1, {"active": "0"}).status_code in (200, 302, 303)
+E       AssertionError: assert 404 in (200, 302, 303)
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, ('/admin/users/%d/active' % 4), {'active': '0'})
+E        +      where post = <conftest.Env object at 0x000001C83EC49CD0>.post
+E        +      and   4 = namespace(env=<conftest.Env object at 0x000001C83EC49CD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).s1
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:135: AssertionError
+________________ test_admin_creates_user_with_valid_role_only _________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EC49750>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_admin_creates_user_with_valid_role_only(world):
+        env = world.env
+        adm = env.login("admin1")
+>       assert env.post(adm, "/admin/users", {"name": "teach3", "pw": PW, "role": "teacher"}).status_code in (200, 302, 303)
+E       AssertionError: assert 404 in (200, 302, 303)
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = post(<FlaskClient <Flask 'safesubmit_v0'>>, '/admin/users', {'name': 'teach3', 'pw': 'correct horse battery staple', 'role': 'teacher'})
+E        +      where post = <conftest.Env object at 0x000001C83EC49750>.post
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:143: AssertionError
+_____________________ test_password_reset_flow_single_use _____________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83EDB60D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_password_reset_flow_single_use(world):
+        env = world.env
+        adm = env.login("admin1")
+        r = env.post(adm, "/admin/users/%d/reset" % world.s1)
+>       assert r.status_code == 200 and "no-store" in r.headers.get("Cache-Control", "")
+E       assert (404 == 200)
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:153: AssertionError
+___________________ test_audit_log_records_security_events ____________________
+
+world = namespace(env=<conftest.Env object at 0x000001C83ED18A50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_audit_log_records_security_events(world):
+        env = world.env
+        env.post(env.client(), "/login", {"name": "stud1", "pw": "wrong-password-xx"})
+        env.grade(env.login("teach1"), world.own, "60")
+        body = env.login("admin1").get("/admin/audit").get_data(as_text=True)
+        for event in ("login_ok", "login_failed", "grade", "submit"):
+>           assert event in body
+E           AssertionError: assert 'login_ok' in '<!doctype html>\n<html lang=en>\n<title>404 Not Found</title>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab5_access.py:168: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_lab5_access.py::test_access_matrix[student-GET-/submission/{other}-404]
+FAILED tests/test_lab5_access.py::test_access_matrix[student-GET-/download/{own}-200]
+FAILED tests/test_lab5_access.py::test_access_matrix[student-GET-/backup-403]
+FAILED tests/test_lab5_access.py::test_access_matrix[student-GET-/search?q=a-403]
+FAILED tests/test_lab5_access.py::test_access_matrix[student-GET-/admin/users-403]
+FAILED tests/test_lab5_access.py::test_access_matrix[teacher-GET-/download/{own}-200]
+FAILED tests/test_lab5_access.py::test_access_matrix[teacher2-GET-/submission/{own}-404]
+FAILED tests/test_lab5_access.py::test_access_matrix[teacher2-POST-/grade/{own}-404]
+FAILED tests/test_lab5_access.py::test_access_matrix[teacher-POST-/submit/{aid}-403]
+FAILED tests/test_lab5_access.py::test_access_matrix[teacher-GET-/admin/audit-403]
+FAILED tests/test_lab5_access.py::test_access_matrix[admin-GET-/submission/{own}-403]
+FAILED tests/test_lab5_access.py::test_access_matrix[admin-GET-/admin/users-200]
+FAILED tests/test_lab5_access.py::test_access_matrix[admin-GET-/admin/audit-200]
+FAILED tests/test_lab5_access.py::test_access_matrix[anon-GET-/submission/{own}-401]
+FAILED tests/test_lab5_access.py::test_access_matrix[anon-GET-/export-401] - ...
+FAILED tests/test_lab5_access.py::test_access_matrix[anon-GET-/search?q=a-401]
+FAILED tests/test_lab5_access.py::test_access_matrix[anon-GET-/admin/users-401]
+FAILED tests/test_lab5_access.py::test_access_matrix[anon-GET-/download/{own}-401]
+FAILED tests/test_lab5_access.py::test_v03_password_not_md5 - AssertionError:...
+FAILED tests/test_lab5_access.py::test_v03_weak_password_rejected[short] - As...
+FAILED tests/test_lab5_access.py::test_v03_weak_password_rejected[aaaaaaaaaaa]
+FAILED tests/test_lab5_access.py::test_v03_weak_password_rejected[password1234]
+FAILED tests/test_lab5_access.py::test_v03_weak_password_rejected[pw3] - Asse...
+FAILED tests/test_lab5_access.py::test_register_bad_username_rejected[ad\nmin]
+FAILED tests/test_lab5_access.py::test_register_bad_username_rejected[../etc]
+FAILED tests/test_lab5_access.py::test_register_bad_username_rejected[a b] - ...
+FAILED tests/test_lab5_access.py::test_register_bad_username_rejected[ab] - A...
+FAILED tests/test_lab5_access.py::test_register_bad_username_rejected[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]
+FAILED tests/test_lab5_access.py::test_register_bad_username_rejected[<script>]
+FAILED tests/test_lab5_access.py::test_login_throttled_after_failures - Asser...
+FAILED tests/test_lab5_access.py::test_legacy_md5_hash_is_upgraded_on_login
+FAILED tests/test_lab5_access.py::test_v11_session_cleared_on_login - Asserti...
+FAILED tests/test_lab5_access.py::test_v11_cookie_flags - AssertionError: ass...
+FAILED tests/test_lab5_access.py::test_v11_secure_cookie_default - assert Fal...
+FAILED tests/test_lab5_access.py::test_v11_secret_key_required_and_not_default
+FAILED tests/test_lab5_access.py::test_v06_post_without_csrf_rejected - Asser...
+FAILED tests/test_lab5_access.py::test_logout_ends_session - AssertionError: ...
+FAILED tests/test_lab5_access.py::test_deactivated_user_loses_session - Asser...
+FAILED tests/test_lab5_access.py::test_admin_creates_user_with_valid_role_only
+FAILED tests/test_lab5_access.py::test_password_reset_flow_single_use - asser...
+FAILED tests/test_lab5_access.py::test_audit_log_records_security_events - As...
+======================== 41 failed, 9 passed in 2.68s =========================

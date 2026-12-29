@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+{% if note %}<p class="note">{{ note }}</p>{% endif %}
+<table>
+  <thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+  <tbody>
+  {% for r in rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>
+  {% else %}<tr><td colspan="{{ headers|length }}">Không có dữ liệu.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if form %}
+<h2>{{ form.submit }}</h2>
+<form method="post" action="{{ form.action }}">
+  {% for f in form.fields %}
+  <label>{{ f.label }} <input name="{{ f.name }}" type="{{ f.type or 'text' }}" autocomplete="off"></label>
+  {% endfor %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">{{ form.submit }}</button>
+</form>
+{% endif %}
+{% endblock %}

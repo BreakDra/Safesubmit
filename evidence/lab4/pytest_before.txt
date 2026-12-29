@@ -1,0 +1,445 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 19 items
+
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[x' OR '1'='1' --] FAILED [  5%]
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[' UNION SELECT 1,2 --] FAILED [ 10%]
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[%] PASSED      [ 15%]
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[_] PASSED      [ 21%]
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[a'; DROP TABLE users; --] FAILED [ 26%]
+tests/test_lab4_injection.py::test_v01_login_still_works_after_attack FAILED [ 31%]
+tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[%] FAILED [ 36%]
+tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[_] FAILED [ 42%]
+tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[x%' OR '1'='1' --] FAILED [ 47%]
+tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[' UNION SELECT name FROM users --] FAILED [ 52%]
+tests/test_lab4_injection.py::test_v02_comment_is_escaped[<script>alert(1)</script>] FAILED [ 57%]
+tests/test_lab4_injection.py::test_v02_comment_is_escaped["><img src=x onerror=alert(1)>] FAILED [ 63%]
+tests/test_lab4_injection.py::test_v02_feedback_is_escaped[<script>alert(1)</script>] FAILED [ 68%]
+tests/test_lab4_injection.py::test_v02_feedback_is_escaped["><img src=x onerror=alert(1)>] FAILED [ 73%]
+tests/test_lab4_injection.py::test_v02_search_reflection_is_escaped[<script>alert(1)</script>] FAILED [ 78%]
+tests/test_lab4_injection.py::test_v02_search_reflection_is_escaped["><img src=x onerror=alert(1)>] FAILED [ 84%]
+tests/test_lab4_injection.py::test_v02_filename_is_escaped PASSED        [ 89%]
+tests/test_lab4_injection.py::test_security_headers_present FAILED       [ 94%]
+tests/test_lab4_injection.py::test_error_pages_do_not_leak PASSED        [100%]
+
+================================== FAILURES ===================================
+________________ test_v01_login_not_bypassed[x' OR '1'='1' --] ________________
+
+world = namespace(env=<conftest.Env object at 0x00000158F819FB60>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+p = "x' OR '1'='1' --"
+
+    @pytest.mark.parametrize("p", SQLI)
+    def test_v01_login_not_bypassed(world, p):
+        r = world.env.post(world.env.client(), "/login", {"name": p, "pw": "x"})
+>       assert r.status_code == 401
+E       assert 200 == 401
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:11: AssertionError
+_____________ test_v01_login_not_bypassed[' UNION SELECT 1,2 --] ______________
+
+world = namespace(env=<conftest.Env object at 0x00000158F81FFC50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+p = "' UNION SELECT 1,2 --"
+
+    @pytest.mark.parametrize("p", SQLI)
+    def test_v01_login_not_bypassed(world, p):
+>       r = world.env.post(world.env.client(), "/login", {"name": p, "pw": "x"})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/login", methods=["POST"])
+    def login():
+        name, pw = request.form["name"], request.form["pw"]
+        q = "SELECT * FROM users WHERE name='%s' AND pw='%s'" % (
+            name, hashlib.md5(pw.encode()).hexdigest())                     # V01
+>       row = db().execute(q).fetchone()
+              ^^^^^^^^^^^^^^^
+E       sqlite3.OperationalError: SELECTs to the left and right of UNION do not have the same number of result columns
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:57: OperationalError
+____________ test_v01_login_not_bypassed[a'; DROP TABLE users; --] ____________
+
+world = namespace(env=<conftest.Env object at 0x00000158F826FE10>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+p = "a'; DROP TABLE users; --"
+
+    @pytest.mark.parametrize("p", SQLI)
+    def test_v01_login_not_bypassed(world, p):
+>       r = world.env.post(world.env.client(), "/login", {"name": p, "pw": "x"})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/login", methods=["POST"])
+    def login():
+        name, pw = request.form["name"], request.form["pw"]
+        q = "SELECT * FROM users WHERE name='%s' AND pw='%s'" % (
+            name, hashlib.md5(pw.encode()).hexdigest())                     # V01
+>       row = db().execute(q).fetchone()
+              ^^^^^^^^^^^^^^^
+E       sqlite3.ProgrammingError: You can only execute one statement at a time.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:57: ProgrammingError
+___________________ test_v01_login_still_works_after_attack ___________________
+
+world = namespace(env=<conftest.Env object at 0x00000158F82D5A30>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v01_login_still_works_after_attack(world):
+        env = world.env
+>       env.post(env.client(), "/login", {"name": "a'; DROP TABLE users; --", "pw": "x"})
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/login", methods=["POST"])
+    def login():
+        name, pw = request.form["name"], request.form["pw"]
+        q = "SELECT * FROM users WHERE name='%s' AND pw='%s'" % (
+            name, hashlib.md5(pw.encode()).hexdigest())                     # V01
+>       row = db().execute(q).fetchone()
+              ^^^^^^^^^^^^^^^
+E       sqlite3.ProgrammingError: You can only execute one statement at a time.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:57: ProgrammingError
+___________________ test_v01_search_payloads_are_literal[%] ___________________
+
+world = namespace(env=<conftest.Env object at 0x00000158F8338160>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+q = '%'
+
+    @pytest.mark.parametrize("q", ["%", "_", "x%' OR '1'='1' --", "' UNION SELECT name FROM users --"])
+    def test_v01_search_payloads_are_literal(world, q):
+        r = world.env.login("teach1").get("/search", query_string={"q": q})
+>       assert b"stud1" not in r.data and b"stud2" not in r.data
+E       AssertionError: assert (b'stud1' not in b'<html><body>Results for: %<br>1 - stud1<br>2 - stud2</body></html>')
+E        +  where b'<html><body>Results for: %<br>1 - stud1<br>2 - stud2</body></html>' = <WrapperTestResponse 66 bytes [200 OK]>.data
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:23: AssertionError
+___________________ test_v01_search_payloads_are_literal[_] ___________________
+
+world = namespace(env=<conftest.Env object at 0x00000158F83DDBF0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+q = '_'
+
+    @pytest.mark.parametrize("q", ["%", "_", "x%' OR '1'='1' --", "' UNION SELECT name FROM users --"])
+    def test_v01_search_payloads_are_literal(world, q):
+        r = world.env.login("teach1").get("/search", query_string={"q": q})
+>       assert b"stud1" not in r.data and b"stud2" not in r.data
+E       AssertionError: assert (b'stud1' not in b'<html><body>Results for: _<br>1 - stud1<br>2 - stud2</body></html>')
+E        +  where b'<html><body>Results for: _<br>1 - stud1<br>2 - stud2</body></html>' = <WrapperTestResponse 66 bytes [200 OK]>.data
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:23: AssertionError
+___________ test_v01_search_payloads_are_literal[x%' OR '1'='1' --] ___________
+
+world = namespace(env=<conftest.Env object at 0x00000158F82BE150>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+q = "x%' OR '1'='1' --"
+
+    @pytest.mark.parametrize("q", ["%", "_", "x%' OR '1'='1' --", "' UNION SELECT name FROM users --"])
+    def test_v01_search_payloads_are_literal(world, q):
+        r = world.env.login("teach1").get("/search", query_string={"q": q})
+>       assert b"stud1" not in r.data and b"stud2" not in r.data
+E       assert (b'stud1' not in b"<html><body>Results for: x%' OR '1'='1' --<br>1 - stud1<br>2 - stud2</body></html>")
+E        +  where b"<html><body>Results for: x%' OR '1'='1' --<br>1 - stud1<br>2 - stud2</body></html>" = <WrapperTestResponse 82 bytes [200 OK]>.data
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:23: AssertionError
+___ test_v01_search_payloads_are_literal[' UNION SELECT name FROM users --] ___
+
+world = namespace(env=<conftest.Env object at 0x00000158F82BEA50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+q = "' UNION SELECT name FROM users --"
+
+    @pytest.mark.parametrize("q", ["%", "_", "x%' OR '1'='1' --", "' UNION SELECT name FROM users --"])
+    def test_v01_search_payloads_are_literal(world, q):
+>       r = world.env.login("teach1").get("/search", query_string={"q": q})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1166: in get
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/search")
+    def search():
+        q = request.args.get("q", "")
+        sql = ("SELECT s.id, u.name FROM submissions s JOIN users u ON s.uid=u.id "
+               "WHERE u.name LIKE '%" + q + "%'")                           # V01
+>       rows = db().execute(sql).fetchall()
+               ^^^^^^^^^^^^^^^^^
+E       sqlite3.OperationalError: SELECTs to the left and right of UNION do not have the same number of result columns
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:115: OperationalError
+___________ test_v02_comment_is_escaped[<script>alert(1)</script>] ____________
+
+world = namespace(env=<conftest.Env object at 0x00000158F82717C0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = '<script>alert(1)</script>'
+
+    @pytest.mark.parametrize("payload", XSS)
+    def test_v02_comment_is_escaped(world, payload):
+        env = world.env
+        env.upload(env.login("stud1"), world.aid, "c.txt", b"x", payload)
+        sid = env.db("SELECT MAX(id) FROM submissions")[0][0]
+        html = env.login("teach1").get("/submission/%d" % sid).get_data(as_text=True)
+>       assert payload not in html
+E       AssertionError: assert '<script>alert(1)</script>' not in '<html><body...body></html>'
+E         
+E         '<script>alert(1)</script>' is contained here:
+E           <html><body><h1>c.txt</h1><p><script>alert(1)</script></p><div>None</div></body></html>
+E         ?                             +++++++++++++++++++++++++
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:32: AssertionError
+_________ test_v02_comment_is_escaped["><img src=x onerror=alert(1)>] _________
+
+world = namespace(env=<conftest.Env object at 0x00000158F83617C0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = '"><img src=x onerror=alert(1)>'
+
+    @pytest.mark.parametrize("payload", XSS)
+    def test_v02_comment_is_escaped(world, payload):
+        env = world.env
+        env.upload(env.login("stud1"), world.aid, "c.txt", b"x", payload)
+        sid = env.db("SELECT MAX(id) FROM submissions")[0][0]
+        html = env.login("teach1").get("/submission/%d" % sid).get_data(as_text=True)
+>       assert payload not in html
+E       assert '"><img src=...or=alert(1)>' not in '<html><body...body></html>'
+E         
+E         '"><img src=x onerror=alert(1)>' is contained here:
+E           <html><body><h1>c.txt</h1><p>"><img src=x onerror=alert(1)></p><div>None</div></body></html>
+E         ?                             ++++++++++++++++++++++++++++++
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:32: AssertionError
+___________ test_v02_feedback_is_escaped[<script>alert(1)</script>] ___________
+
+world = namespace(env=<conftest.Env object at 0x00000158F838C9F0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = '<script>alert(1)</script>'
+
+    @pytest.mark.parametrize("payload", XSS)
+    def test_v02_feedback_is_escaped(world, payload):
+        env = world.env
+        env.grade(env.login("teach1"), world.own, "50", payload)
+        html = env.login("stud1").get("/submission/%d" % world.own).get_data(as_text=True)
+>       assert payload not in html
+E       AssertionError: assert '<script>alert(1)</script>' not in '<html><body...body></html>'
+E         
+E         '<script>alert(1)</script>' is contained here:
+E           <html><body><h1>stud1.txt</h1><p>comment of stud1</p><div><script>alert(1)</script></div></body></html>
+E         ?                                                          +++++++++++++++++++++++++
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:40: AssertionError
+________ test_v02_feedback_is_escaped["><img src=x onerror=alert(1)>] _________
+
+world = namespace(env=<conftest.Env object at 0x00000158F8489C50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = '"><img src=x onerror=alert(1)>'
+
+    @pytest.mark.parametrize("payload", XSS)
+    def test_v02_feedback_is_escaped(world, payload):
+        env = world.env
+        env.grade(env.login("teach1"), world.own, "50", payload)
+        html = env.login("stud1").get("/submission/%d" % world.own).get_data(as_text=True)
+>       assert payload not in html
+E       assert '"><img src=...or=alert(1)>' not in '<html><body...body></html>'
+E         
+E         '"><img src=x onerror=alert(1)>' is contained here:
+E           <html><body><h1>stud1.txt</h1><p>comment of stud1</p><div>"><img src=x onerror=alert(1)></div></body></html>
+E         ?                                                          ++++++++++++++++++++++++++++++
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:40: AssertionError
+______ test_v02_search_reflection_is_escaped[<script>alert(1)</script>] _______
+
+world = namespace(env=<conftest.Env object at 0x00000158F871C120>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = '<script>alert(1)</script>'
+
+    @pytest.mark.parametrize("payload", XSS)
+    def test_v02_search_reflection_is_escaped(world, payload):
+        html = world.env.login("teach1").get("/search", query_string={"q": payload}).get_data(as_text=True)
+>       assert payload not in html
+E       AssertionError: assert '<script>alert(1)</script>' not in '<html><body...body></html>'
+E         
+E         '<script>alert(1)</script>' is contained here:
+E           <html><body>Results for: <script>alert(1)</script><br></body></html>
+E         ?                          +++++++++++++++++++++++++
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:46: AssertionError
+____ test_v02_search_reflection_is_escaped["><img src=x onerror=alert(1)>] ____
+
+world = namespace(env=<conftest.Env object at 0x00000158F83D4950>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = '"><img src=x onerror=alert(1)>'
+
+    @pytest.mark.parametrize("payload", XSS)
+    def test_v02_search_reflection_is_escaped(world, payload):
+        html = world.env.login("teach1").get("/search", query_string={"q": payload}).get_data(as_text=True)
+>       assert payload not in html
+E       assert '"><img src=...or=alert(1)>' not in '<html><body...body></html>'
+E         
+E         '"><img src=x onerror=alert(1)>' is contained here:
+E           <html><body>Results for: "><img src=x onerror=alert(1)><br></body></html>
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:46: AssertionError
+________________________ test_security_headers_present ________________________
+
+env = <conftest.Env object at 0x00000158F83EBC20>
+
+    def test_security_headers_present(env):
+        h = env.client().get("/login").headers
+>       assert h.get("X-Content-Type-Options") == "nosniff"
+E       AssertionError: assert None == 'nosniff'
+E        +  where None = get('X-Content-Type-Options')
+E        +    where get = Headers([('Content-Type', 'text/html; charset=utf-8'), ('Allow', 'OPTIONS, POST'), ('Content-Length', '153')]).get
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab4_injection.py:60: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_lab4_injection.py::test_v01_login_not_bypassed[x' OR '1'='1' --]
+FAILED tests/test_lab4_injection.py::test_v01_login_not_bypassed[' UNION SELECT 1,2 --]
+FAILED tests/test_lab4_injection.py::test_v01_login_not_bypassed[a'; DROP TABLE users; --]
+FAILED tests/test_lab4_injection.py::test_v01_login_still_works_after_attack
+FAILED tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[%]
+FAILED tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[_]
+FAILED tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[x%' OR '1'='1' --]
+FAILED tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[' UNION SELECT name FROM users --]
+FAILED tests/test_lab4_injection.py::test_v02_comment_is_escaped[<script>alert(1)</script>]
+FAILED tests/test_lab4_injection.py::test_v02_comment_is_escaped["><img src=x onerror=alert(1)>]
+FAILED tests/test_lab4_injection.py::test_v02_feedback_is_escaped[<script>alert(1)</script>]
+FAILED tests/test_lab4_injection.py::test_v02_feedback_is_escaped["><img src=x onerror=alert(1)>]
+FAILED tests/test_lab4_injection.py::test_v02_search_reflection_is_escaped[<script>alert(1)</script>]
+FAILED tests/test_lab4_injection.py::test_v02_search_reflection_is_escaped["><img src=x onerror=alert(1)>]
+FAILED tests/test_lab4_injection.py::test_security_headers_present - Assertio...
+======================== 15 failed, 4 passed in 1.68s =========================

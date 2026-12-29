@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<p>Tài khoản #{{ u.id }}: {{ u.name }} ({{ u.role }}), {% if u.active %}đang hoạt động{% else %}đã khóa{% endif %}</p>
+<form method="post" action="{{ url_for('admin.set_active', uid=u.id) }}">
+  <input type="hidden" name="active" value="{% if u.active %}0{% else %}1{% endif %}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">{% if u.active %}Khóa tài khoản{% else %}Mở khóa{% endif %}</button>
+</form>
+<form method="post" action="{{ url_for('admin.reset', uid=u.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Cấp token đặt lại mật khẩu</button>
+</form>
+{% endblock %}

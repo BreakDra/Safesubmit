@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\Downloads\A_SafeSubmit_SinhVien\A_SafeSubmit_SinhVien\starter
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 19 items
+
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[x' OR '1'='1' --] PASSED [  5%]
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[' UNION SELECT 1,2 --] PASSED [ 10%]
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[%] PASSED      [ 15%]
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[_] PASSED      [ 21%]
+tests/test_lab4_injection.py::test_v01_login_not_bypassed[a'; DROP TABLE users; --] PASSED [ 26%]
+tests/test_lab4_injection.py::test_v01_login_still_works_after_attack PASSED [ 31%]
+tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[%] PASSED [ 36%]
+tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[_] PASSED [ 42%]
+tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[x%' OR '1'='1' --] PASSED [ 47%]
+tests/test_lab4_injection.py::test_v01_search_payloads_are_literal[' UNION SELECT name FROM users --] PASSED [ 52%]
+tests/test_lab4_injection.py::test_v02_comment_is_escaped[<script>alert(1)</script>] PASSED [ 57%]
+tests/test_lab4_injection.py::test_v02_comment_is_escaped["><img src=x onerror=alert(1)>] PASSED [ 63%]
+tests/test_lab4_injection.py::test_v02_feedback_is_escaped[<script>alert(1)</script>] PASSED [ 68%]
+tests/test_lab4_injection.py::test_v02_feedback_is_escaped["><img src=x onerror=alert(1)>] PASSED [ 73%]
+tests/test_lab4_injection.py::test_v02_search_reflection_is_escaped[<script>alert(1)</script>] PASSED [ 78%]
+tests/test_lab4_injection.py::test_v02_search_reflection_is_escaped["><img src=x onerror=alert(1)>] PASSED [ 84%]
+tests/test_lab4_injection.py::test_v02_filename_is_escaped PASSED        [ 89%]
+tests/test_lab4_injection.py::test_security_headers_present PASSED       [ 94%]
+tests/test_lab4_injection.py::test_error_pages_do_not_leak PASSED        [100%]
+
+============================= 19 passed in 7.34s ==============================

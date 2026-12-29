@@ -1,0 +1,33 @@
+# Cổng CI (Lab 8, Bước 5): ruff → bandit → pytest → pip-audit → DAST-lite. Một bước đỏ chặn hợp nhất.
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: starter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài phụ thuộc đã ghim băm
+        run: |
+          pip install --require-hashes -r requirements.txt
+          pip install -r requirements-dev.txt
+      - name: ruff
+        run: ruff check .
+      - name: bandit
+        run: bandit -ll -ii -r app ssctl.py
+      - name: pytest
+        run: python -m pytest -q
+      - name: fuzz
+        run: python fuzz/fuzz_validators.py 20000
+      - name: pip-audit
+        run: pip-audit -r requirements.txt
+      - name: DAST-lite
+        run: python scripts/dast_lite.py

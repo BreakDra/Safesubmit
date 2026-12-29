@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="{{ action }}"{% if multipart %} enctype="multipart/form-data"{% endif %}>
+  {% for f in fields %}
+  <label>{{ f.label }}
+    <input name="{{ f.name }}" type="{{ f.type or 'text' }}" autocomplete="off">
+  </label>
+  {% endfor %}
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">{{ submit }}</button>
+</form>
+{% endblock %}

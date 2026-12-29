@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\Downloads\A_SafeSubmit_SinhVien\A_SafeSubmit_SinhVien\starter
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 18 items
+
+tests/test_lab8_quality.py::test_v10_no_debug_true_in_source PASSED      [  5%]
+tests/test_lab8_quality.py::test_no_dangerous_calls_in_source PASSED     [ 11%]
+tests/test_lab8_quality.py::test_username_validator_total PASSED         [ 16%]
+tests/test_lab8_quality.py::test_fuzz_validators_only_raise_valueerror PASSED [ 22%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/assignments] PASSED [ 27%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/my] PASSED [ 33%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/submissions] PASSED [ 38%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/search?q=a] PASSED [ 44%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/export] PASSED [ 50%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/backup] PASSED [ 55%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/admin/users] PASSED [ 61%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/admin/audit] PASSED [ 66%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/submission/1] PASSED [ 72%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/download/1] PASSED [ 77%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/submit/1] PASSED [ 83%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/notify?tpl=x] PASSED [ 88%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/assignments/1/notice] PASSED [ 94%]
+tests/test_lab8_quality.py::test_error_pages_do_not_leak_internals PASSED [100%]
+
+============================= 18 passed in 1.29s ==============================

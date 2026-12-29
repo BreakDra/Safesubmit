@@ -1,0 +1,12 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\Downloads\A_SafeSubmit_SinhVien\A_SafeSubmit_SinhVien\starter
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 8 items / 5 deselected / 3 selected
+
+tests/test_lab1_2_baseline.py::test_lab2_mutating_routes_are_post_only PASSED [ 33%]
+tests/test_lab1_2_baseline.py::test_lab2_uploads_outside_static_folder PASSED [ 66%]
+tests/test_lab1_2_baseline.py::test_lab2_design_documents_present PASSED [100%]
+
+======================= 3 passed, 5 deselected in 0.50s =======================

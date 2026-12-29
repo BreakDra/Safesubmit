@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<form method="post" action="{{ url_for('assignments.notice_update', aid=aid) }}">
+  <label>Mẫu thông báo (dùng $name)
+    <textarea name="tpl" rows="4">{{ tpl }}</textarea>
+  </label>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <button type="submit">Lưu mẫu</button>
+</form>
+{% endblock %}

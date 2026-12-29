@@ -1,0 +1,302 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 18 items
+
+tests/test_lab8_quality.py::test_v10_no_debug_true_in_source FAILED      [  5%]
+tests/test_lab8_quality.py::test_no_dangerous_calls_in_source FAILED     [ 11%]
+tests/test_lab8_quality.py::test_username_validator_total FAILED         [ 16%]
+tests/test_lab8_quality.py::test_fuzz_validators_only_raise_valueerror FAILED [ 22%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/assignments] FAILED [ 27%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/my] FAILED [ 33%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/submissions] FAILED [ 38%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/search?q=a] FAILED [ 44%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/export] FAILED [ 50%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/backup] FAILED [ 55%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/admin/users] FAILED [ 61%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/admin/audit] FAILED [ 66%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/submission/1] FAILED [ 72%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/download/1] FAILED [ 77%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/submit/1] FAILED [ 83%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/notify?tpl=x] FAILED [ 88%]
+tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/assignments/1/notice] FAILED [ 94%]
+tests/test_lab8_quality.py::test_error_pages_do_not_leak_internals PASSED [100%]
+
+================================== FAILURES ===================================
+______________________ test_v10_no_debug_true_in_source _______________________
+
+    def test_v10_no_debug_true_in_source():
+        for p in _sources():
+>           assert not re.search(r"debug\s*=\s*True", p.read_text(errors="ignore")), p
+E           AssertionError: WindowsPath('C:/Users/Admin/AppData/Local/Temp/claude/s/057787471801/scratchpad/v0wt/safesubmit_v0.py')
+E           assert not <re.Match object; span=(5101, 5111), match='debug=True'>
+E            +  where <re.Match object; span=(5101, 5111), match='debug=True'> = <function search at 0x0000020B05E80860>('debug\\s*=\\s*True', '"""SafeSubmit v0 - DELIBERATELY VULNERABLE baseline for teaching only.\nDo NOT deploy. Every defect is tagged V01..V16 (see the assignment guide)."""\nimport csv, hashlib, io, os, pickle, sqlite3\nfrom flask import Flask, request, session, send_file, abort, Response\n\napp = Flask(__name__)\napp.secret_key = "dev"                        # V11: hard-coded weak secret\nDB = os.environ.get("SS_DB", "safesubmit.db")\nUPLOADS = "uploads"\nos.makedirs(UPLOADS, exist_ok=True)\n\n\nclass U:                                      # tiny user object for templates\n    def __init__(self, name):\n        self.name = name\n\n\ndef db():\n    c = sqlite3.connect(DB)\n    c.row_factory = sqlite3.Row\n    return c\n\n\ndef init_db():\n    c = db()\n    c.executescript("""\n    CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT UNIQUE,\n                                     pw TEXT, role TEXT);\n    CREATE TABLE IF NOT EXISTS assignments(id INTEGER PRIMARY KEY, title TEXT,\n                                           max_score INTEGER, tpl TEXT);\n    CREATE TABLE IF NOT EXISTS submissions(id INTEGER PRIMARY KEY, aid INTEGER,\n        uid INTEGER, filename TEXT, comment TEXT, score I...d=u.id "\n           "WHERE u.name LIKE \'%" + q + "%\'")                           # V01\n    rows = db().execute(sql).fetchall()\n    return page("Results for: " + q + "<br>"\n                + "<br>".join("%s - %s" % (r["id"], r["name"]) for r in rows))  # V02\n\n\n@app.route("/export")\ndef export():\n    if session.get("role") != "teacher":\n        abort(403)\n    rows = db().execute("SELECT u.name, s.score FROM submissions s "\n                        "JOIN users u ON s.uid=u.id").fetchall()\n    out = "name,score\\n" + "\\n".join("%s,%s" % (r[0], r[1]) for r in rows)  # V14\n    return Response(out, mimetype="text/csv")\n\n\n@app.route("/import", methods=["POST"])\ndef import_backup():\n    if session.get("role") != "teacher":\n        abort(403)\n    data = pickle.loads(request.files["backup"].read())                 # V08\n    return "imported %d items" % len(data)\n\n\n@app.route("/notify")\ndef notify():\n    tpl = request.args.get("tpl", "Hello {user.name}")\n    return tpl.format(user=U(session.get("name", "guest")))             # V16\n\n\nif __name__ == "__main__":\n    init_db()\n    app.run(debug=True)                       # V10: debug console + verbose errors\n')
+E            +    where <function search at 0x0000020B05E80860> = re.search
+E            +    and   '"""SafeSubmit v0 - DELIBERATELY VULNERABLE baseline for teaching only.\nDo NOT deploy. Every defect is tagged V01..V16 (see the assignment guide)."""\nimport csv, hashlib, io, os, pickle, sqlite3\nfrom flask import Flask, request, session, send_file, abort, Response\n\napp = Flask(__name__)\napp.secret_key = "dev"                        # V11: hard-coded weak secret\nDB = os.environ.get("SS_DB", "safesubmit.db")\nUPLOADS = "uploads"\nos.makedirs(UPLOADS, exist_ok=True)\n\n\nclass U:                                      # tiny user object for templates\n    def __init__(self, name):\n        self.name = name\n\n\ndef db():\n    c = sqlite3.connect(DB)\n    c.row_factory = sqlite3.Row\n    return c\n\n\ndef init_db():\n    c = db()\n    c.executescript("""\n    CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT UNIQUE,\n                                     pw TEXT, role TEXT);\n    CREATE TABLE IF NOT EXISTS assignments(id INTEGER PRIMARY KEY, title TEXT,\n                                           max_score INTEGER, tpl TEXT);\n    CREATE TABLE IF NOT EXISTS submissions(id INTEGER PRIMARY KEY, aid INTEGER,\n        uid INTEGER, filename TEXT, comment TEXT, score I...d=u.id "\n           "WHERE u.name LIKE \'%" + q + "%\'")                           # V01\n    rows = db().execute(sql).fetchall()\n    return page("Results for: " + q + "<br>"\n                + "<br>".join("%s - %s" % (r["id"], r["name"]) for r in rows))  # V02\n\n\n@app.route("/export")\ndef export():\n    if session.get("role") != "teacher":\n        abort(403)\n    rows = db().execute("SELECT u.name, s.score FROM submissions s "\n                        "JOIN users u ON s.uid=u.id").fetchall()\n    out = "name,score\\n" + "\\n".join("%s,%s" % (r[0], r[1]) for r in rows)  # V14\n    return Response(out, mimetype="text/csv")\n\n\n@app.route("/import", methods=["POST"])\ndef import_backup():\n    if session.get("role") != "teacher":\n        abort(403)\n    data = pickle.loads(request.files["backup"].read())                 # V08\n    return "imported %d items" % len(data)\n\n\n@app.route("/notify")\ndef notify():\n    tpl = request.args.get("tpl", "Hello {user.name}")\n    return tpl.format(user=U(session.get("name", "guest")))             # V16\n\n\nif __name__ == "__main__":\n    init_db()\n    app.run(debug=True)                       # V10: debug console + verbose errors\n' = read_text(errors='ignore')
+E            +      where read_text = WindowsPath('C:/Users/Admin/AppData/Local/Temp/claude/s/057787471801/scratchpad/v0wt/safesubmit_v0.py').read_text
+
+tests\test_lab8_quality.py:19: AssertionError
+______________________ test_no_dangerous_calls_in_source ______________________
+
+    def test_no_dangerous_calls_in_source():
+        for p in _sources():
+            t = p.read_text(errors="ignore")
+>           assert "pickle.loads" not in t, p
+E           AssertionError: WindowsPath('C:/Users/Admin/AppData/Local/Temp/claude/s/057787471801/scratchpad/v0wt/safesubmit_v0.py')
+E           assert 'pickle.loads' not in '"""SafeSubm...ose errors\n'
+E             
+E             'pickle.loads' is contained here:
+E               """SafeSubmit v0 - DELIBERATELY VULNERABLE baseline for teaching only.
+E               Do NOT deploy. Every defect is tagged V01..V16 (see the assignment guide)."""
+E               import csv, hashlib, io, os, pickle, sqlite3
+E               from flask import Flask, request, session, send_file, abort, Response
+E               ...
+E             
+E             ...Full output truncated, use '-vv' to show
+
+tests\test_lab8_quality.py:25: AssertionError
+________________________ test_username_validator_total ________________________
+
+    @given(st.text(max_size=200))
+>   @settings(max_examples=300, deadline=None)
+                   ^^^
+
+tests\test_lab8_quality.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+s = ''
+
+    @given(st.text(max_size=200))
+    @settings(max_examples=300, deadline=None)
+    def test_username_validator_total(s):
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+E       Failing test case: test_username_validator_total(
+E           s='',
+E       )
+
+tests\test_lab8_quality.py:32: ModuleNotFoundError
+_________________ test_fuzz_validators_only_raise_valueerror __________________
+
+    def test_fuzz_validators_only_raise_valueerror():
+>       from app import validators as v
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab8_quality.py:41: ModuleNotFoundError
+______________ test_anonymous_gets_401_everywhere[/assignments] _______________
+
+env = <conftest.Env object at 0x0000020B09B006E0>, path = '/assignments'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/assignments')
+E        +      where get = <conftest.Env object at 0x0000020B09B006E0>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09B006E0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+___________________ test_anonymous_gets_401_everywhere[/my] ___________________
+
+env = <conftest.Env object at 0x0000020B09B742D0>, path = '/my'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/my')
+E        +      where get = <conftest.Env object at 0x0000020B09B742D0>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09B742D0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+______________ test_anonymous_gets_401_everywhere[/submissions] _______________
+
+env = <conftest.Env object at 0x0000020B09B75810>, path = '/submissions'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/submissions')
+E        +      where get = <conftest.Env object at 0x0000020B09B75810>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09B75810>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+_______________ test_anonymous_gets_401_everywhere[/search?q=a] _______________
+
+env = <conftest.Env object at 0x0000020B09343820>, path = '/search?q=a'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 200 == 401
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/search?q=a')
+E        +      where get = <conftest.Env object at 0x0000020B09343820>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09343820>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+_________________ test_anonymous_gets_401_everywhere[/export] _________________
+
+env = <conftest.Env object at 0x0000020B09B95940>, path = '/export'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 403 == 401
+E        +  where 403 = <WrapperTestResponse streamed [403 FORBIDDEN]>.status_code
+E        +    where <WrapperTestResponse streamed [403 FORBIDDEN]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/export')
+E        +      where get = <conftest.Env object at 0x0000020B09B95940>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09B95940>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+_________________ test_anonymous_gets_401_everywhere[/backup] _________________
+
+env = <conftest.Env object at 0x0000020B09B2D490>, path = '/backup'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/backup')
+E        +      where get = <conftest.Env object at 0x0000020B09B2D490>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09B2D490>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+______________ test_anonymous_gets_401_everywhere[/admin/users] _______________
+
+env = <conftest.Env object at 0x0000020B09BBA580>, path = '/admin/users'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/admin/users')
+E        +      where get = <conftest.Env object at 0x0000020B09BBA580>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09BBA580>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+______________ test_anonymous_gets_401_everywhere[/admin/audit] _______________
+
+env = <conftest.Env object at 0x0000020B09BBABE0>, path = '/admin/audit'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/admin/audit')
+E        +      where get = <conftest.Env object at 0x0000020B09BBABE0>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09BBABE0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+______________ test_anonymous_gets_401_everywhere[/submission/1] ______________
+
+env = <conftest.Env object at 0x0000020B09B33050>, path = '/submission/1'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/submission/1')
+E        +      where get = <conftest.Env object at 0x0000020B09B33050>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09B33050>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+_______________ test_anonymous_gets_401_everywhere[/download/1] _______________
+
+env = <conftest.Env object at 0x0000020B09B32750>, path = '/download/1'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/download/1')
+E        +      where get = <conftest.Env object at 0x0000020B09B32750>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09B32750>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+________________ test_anonymous_gets_401_everywhere[/submit/1] ________________
+
+env = <conftest.Env object at 0x0000020B09B79400>, path = '/submit/1'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 405 == 401
+E        +  where 405 = <WrapperTestResponse streamed [405 METHOD NOT ALLOWED]>.status_code
+E        +    where <WrapperTestResponse streamed [405 METHOD NOT ALLOWED]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/submit/1')
+E        +      where get = <conftest.Env object at 0x0000020B09B79400>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09B79400>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+______________ test_anonymous_gets_401_everywhere[/notify?tpl=x] ______________
+
+env = <conftest.Env object at 0x0000020B09B7A990>, path = '/notify?tpl=x'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 200 == 401
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/notify?tpl=x')
+E        +      where get = <conftest.Env object at 0x0000020B09B7A990>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09B7A990>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+__________ test_anonymous_gets_401_everywhere[/assignments/1/notice] __________
+
+env = <conftest.Env object at 0x0000020B09C052B0>
+path = '/assignments/1/notice'
+
+    @pytest.mark.parametrize("path", ANON_PATHS)
+    def test_anonymous_gets_401_everywhere(env, path):
+>       assert env.get(env.client(), path).status_code == 401
+E       AssertionError: assert 404 == 401
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(<FlaskClient <Flask 'safesubmit_v0'>>, '/assignments/1/notice')
+E        +      where get = <conftest.Env object at 0x0000020B09C052B0>.get
+E        +      and   <FlaskClient <Flask 'safesubmit_v0'>> = client()
+E        +        where client = <conftest.Env object at 0x0000020B09C052B0>.client
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab8_quality.py:68: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_lab8_quality.py::test_v10_no_debug_true_in_source - Asserti...
+FAILED tests/test_lab8_quality.py::test_no_dangerous_calls_in_source - Assert...
+FAILED tests/test_lab8_quality.py::test_username_validator_total - ModuleNotF...
+FAILED tests/test_lab8_quality.py::test_fuzz_validators_only_raise_valueerror
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/assignments]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/my] - ...
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/submissions]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/search?q=a]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/export]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/backup]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/admin/users]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/admin/audit]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/submission/1]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/download/1]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/submit/1]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/notify?tpl=x]
+FAILED tests/test_lab8_quality.py::test_anonymous_gets_401_everywhere[/assignments/1/notice]
+======================== 17 failed, 1 passed in 0.84s =========================

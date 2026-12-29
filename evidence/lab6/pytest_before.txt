@@ -1,0 +1,362 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 22 items
+
+tests/test_lab6_files.py::test_v12_limit_of_three_holds_under_concurrency FAILED [  4%]
+tests/test_lab6_files.py::test_v12_fourth_upload_refused PASSED          [  9%]
+tests/test_lab6_files.py::test_v07_same_original_name_does_not_overwrite FAILED [ 13%]
+tests/test_lab6_files.py::test_v13_stored_name_is_server_generated_and_private FAILED [ 18%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.pdf.exe-MZ] FAILED [ 22%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[run.exe-MZ] FAILED [ 27%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.sh-#!/bin/sh] FAILED [ 31%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.html-<script>] FAILED [ 36%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.pdf-not really a pdf] FAILED [ 40%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.zip-not a zip] FAILED [ 45%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[../x.zip-content6] FAILED [ 50%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[b.zip-content7] FAILED [ 54%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[c.zip-content8] FAILED [ 59%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.txt-binary\x00data] FAILED [ 63%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[empty.txt-] FAILED [ 68%]
+tests/test_lab6_files.py::test_v13_good_uploads_accepted[ok.pdf-%PDF-1.4 minimal] PASSED [ 72%]
+tests/test_lab6_files.py::test_v13_good_uploads_accepted[ok.zip-content1] PASSED [ 77%]
+tests/test_lab6_files.py::test_v13_good_uploads_accepted[ok.py-print(1)\n] PASSED [ 81%]
+tests/test_lab6_files.py::test_v13_good_uploads_accepted[ok.txt-hello] PASSED [ 86%]
+tests/test_lab6_files.py::test_v13_size_limits FAILED                    [ 90%]
+tests/test_lab6_files.py::test_rejected_uploads_do_not_consume_attempts FAILED [ 95%]
+tests/test_lab6_files.py::test_lost_update_on_grading_detected FAILED    [100%]
+
+================================== FAILURES ===================================
+_______________ test_v12_limit_of_three_holds_under_concurrency _______________
+
+world = namespace(env=<conftest.Env object at 0x0000017073F9C440>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v12_limit_of_three_holds_under_concurrency(world):
+        env = world.env
+        uid = env.make_user("racer")
+        n = 20
+        barrier = threading.Barrier(n)
+    
+        def one(i):
+            c = env.login("racer")
+            barrier.wait()
+            return env.upload(c, world.aid, "t%d.txt" % i, b"x").status_code
+    
+        with ThreadPoolExecutor(max_workers=n) as ex:
+            codes = list(ex.map(one, range(n)))
+>       assert _count(env, world.aid, uid) == 3
+E       assert 20 == 3
+E        +  where 20 = _count(<conftest.Env object at 0x0000017073F9C440>, 1, 6)
+E        +    where 1 = namespace(env=<conftest.Env object at 0x0000017073F9C440>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).aid
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:38: AssertionError
+_______________ test_v07_same_original_name_does_not_overwrite ________________
+
+world = namespace(env=<conftest.Env object at 0x0000017074074CD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v07_same_original_name_does_not_overwrite(world):
+        env = world.env
+        c = env.login("stud1")
+        assert env.upload(c, world.aid, "same.txt", b"first").status_code == 200
+>       assert env.upload(c, world.aid, "same.txt", b"second").status_code == 200
+E       AssertionError: assert 409 == 200
+E        +  where 409 = <WrapperTestResponse streamed [409 CONFLICT]>.status_code
+E        +    where <WrapperTestResponse streamed [409 CONFLICT]> = upload(<FlaskClient <Flask 'safesubmit_v0'>>, 1, 'same.txt', b'second')
+E        +      where upload = <conftest.Env object at 0x0000017074074CD0>.upload
+E        +      and   1 = namespace(env=<conftest.Env object at 0x0000017074074CD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).aid
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:54: AssertionError
+____________ test_v13_stored_name_is_server_generated_and_private _____________
+
+world = namespace(env=<conftest.Env object at 0x0000017073F6B100>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v13_stored_name_is_server_generated_and_private(world):
+        env = world.env
+        env.upload(env.login("stud1"), world.aid, "report.txt", b"x")
+        names = os.listdir(env.uploads)
+>       assert "report.txt" not in names and "stud1.txt" not in names
+E       AssertionError: assert ('report.txt' not in ['report.txt', 'stud1.txt', 'stud2.txt'])
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:63: AssertionError
+________ test_v13_bad_uploads_rejected_and_leave_nothing[a.pdf.exe-MZ] ________
+
+world = namespace(env=<conftest.Env object at 0x000001707408D480>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'a.pdf.exe', content = b'MZ'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+_________ test_v13_bad_uploads_rejected_and_leave_nothing[run.exe-MZ] _________
+
+world = namespace(env=<conftest.Env object at 0x0000017073FAD130>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'run.exe', content = b'MZ'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+_______ test_v13_bad_uploads_rejected_and_leave_nothing[a.sh-#!/bin/sh] _______
+
+world = namespace(env=<conftest.Env object at 0x00000170740A3460>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'a.sh', content = b'#!/bin/sh'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+______ test_v13_bad_uploads_rejected_and_leave_nothing[a.html-<script>] _______
+
+world = namespace(env=<conftest.Env object at 0x00000170740ACF30>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'a.html', content = b'<script>'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+___ test_v13_bad_uploads_rejected_and_leave_nothing[a.pdf-not really a pdf] ___
+
+world = namespace(env=<conftest.Env object at 0x0000017073FBA850>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'a.pdf', content = b'not really a pdf'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+______ test_v13_bad_uploads_rejected_and_leave_nothing[a.zip-not a zip] _______
+
+world = namespace(env=<conftest.Env object at 0x0000017073FBA350>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'a.zip', content = b'not a zip'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+_____ test_v13_bad_uploads_rejected_and_leave_nothing[../x.zip-content6] ______
+
+world = namespace(env=<conftest.Env object at 0x0000017073FFEF30>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = '../x.zip'
+content = b'PK\x03\x04\x14\x00\x00\x00\x00\x00\xb0\xa4\x9d]c\xf3\xf3\xad\x04\x00\x00\x00\x04\x00\x00\x00\x07\x00\x00\x00../evild...x00\x00\x00\x80\x01\x00\x00\x00\x00../evilPK\x05\x06\x00\x00\x00\x00\x01\x00\x01\x005\x00\x00\x00)\x00\x00\x00\x00\x00'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+_______ test_v13_bad_uploads_rejected_and_leave_nothing[b.zip-content7] _______
+
+world = namespace(env=<conftest.Env object at 0x0000017073F73200>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'b.zip'
+content = b'PK\x03\x04\x14\x00\x00\x00\x00\x00\xb0\xa4\x9d]c\xf3\xf3\xad\x04\x00\x00\x00\x04\x00\x00\x00\x0b\x00\x00\x00../evil....x00\x00\x80\x01\x00\x00\x00\x00../evil.txtPK\x05\x06\x00\x00\x00\x00\x01\x00\x01\x009\x00\x00\x00-\x00\x00\x00\x00\x00'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+_______ test_v13_bad_uploads_rejected_and_leave_nothing[c.zip-content8] _______
+
+world = namespace(env=<conftest.Env object at 0x0000017075208BB0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'c.zip'
+content = b'PK\x03\x04\x14\x00\x00\x00\x00\x00\xb0\xa4\x9d]c\xf3\xf3\xad\x04\x00\x00\x00\x04\x00\x00\x00\t\x00\x00\x00/abs/evild...0\x00\x00\x80\x01\x00\x00\x00\x00/abs/evilPK\x05\x06\x00\x00\x00\x00\x01\x00\x01\x007\x00\x00\x00+\x00\x00\x00\x00\x00'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+____ test_v13_bad_uploads_rejected_and_leave_nothing[a.txt-binary\x00data] ____
+
+world = namespace(env=<conftest.Env object at 0x00000170752099B0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'a.txt', content = b'binary\x00data'
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+_________ test_v13_bad_uploads_rejected_and_leave_nothing[empty.txt-] _________
+
+world = namespace(env=<conftest.Env object at 0x0000017073F5BD40>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = 'empty.txt', content = b''
+
+    @pytest.mark.parametrize("fname,content", [
+        ("a.pdf.exe", b"MZ"), ("run.exe", b"MZ"), ("a.sh", b"#!/bin/sh"), ("a.html", b"<script>"), ("a.pdf", b"not really a pdf"),
+        ("a.zip", b"not a zip"), ("../x.zip", _zip(["../evil"])), ("b.zip", _zip(["../evil.txt"])), ("c.zip", _zip(["/abs/evil"])),
+        ("a.txt", b"binary\x00data"), ("empty.txt", b""),
+    ])
+    def test_v13_bad_uploads_rejected_and_leave_nothing(world, fname, content):
+        env = world.env
+        before = set(os.listdir(env.uploads))
+        r = env.upload(env.login("stud2"), world.aid, fname, content)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:78: AssertionError
+____________________________ test_v13_size_limits _____________________________
+
+world = namespace(env=<conftest.Env object at 0x00000170740DE3F0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v13_size_limits(world):
+        env = world.env
+        c = env.login("stud2")
+>       assert env.upload(c, world.aid, "big.txt", b"a" * (6 * 1024 * 1024)).status_code == 413
+E       AssertionError: assert 200 == 413
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = upload(<FlaskClient <Flask 'safesubmit_v0'>>, 1, 'big.txt', (b'a' * ((6 * 1024) * 1024)))
+E        +      where upload = <conftest.Env object at 0x00000170740DE3F0>.upload
+E        +      and   1 = namespace(env=<conftest.Env object at 0x00000170740DE3F0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).aid
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:90: AssertionError
+________________ test_rejected_uploads_do_not_consume_attempts ________________
+
+world = namespace(env=<conftest.Env object at 0x00000170740DE850>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_rejected_uploads_do_not_consume_attempts(world):
+        env = world.env
+        c = env.login("stud2")                   # fixture \u0111\xe3 d\xf9ng 1 l\u1ea7n
+        for i in range(3):
+            env.upload(c, world.aid, "bad%d.exe" % i, b"MZ")
+>       assert env.upload(c, world.aid, "g1.txt", b"1").status_code == 200
+E       AssertionError: assert 429 == 200
+E        +  where 429 = <WrapperTestResponse streamed [429 TOO MANY REQUESTS]>.status_code
+E        +    where <WrapperTestResponse streamed [429 TOO MANY REQUESTS]> = upload(<FlaskClient <Flask 'safesubmit_v0'>>, 1, 'g1.txt', b'1')
+E        +      where upload = <conftest.Env object at 0x00000170740DE850>.upload
+E        +      and   1 = namespace(env=<conftest.Env object at 0x00000170740DE850>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).aid
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:100: AssertionError
+____________________ test_lost_update_on_grading_detected _____________________
+
+world = namespace(env=<conftest.Env object at 0x000001707406B260>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_lost_update_on_grading_detected(world):
+        env = world.env
+        t = env.login("teach1")
+        v = env.version_of(world.own)
+        assert env.grade(t, world.own, "90", "first", version=v).status_code == 200
+>       assert env.grade(t, world.own, "10", "stale", version=v).status_code == 409
+E       AssertionError: assert 200 == 409
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = grade(<FlaskClient <Flask 'safesubmit_v0'>>, 1, '10', 'stale', version=0)
+E        +      where grade = <conftest.Env object at 0x000001707406B260>.grade
+E        +      and   1 = namespace(env=<conftest.Env object at 0x000001707406B260>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).own
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab6_files.py:109: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_lab6_files.py::test_v12_limit_of_three_holds_under_concurrency
+FAILED tests/test_lab6_files.py::test_v07_same_original_name_does_not_overwrite
+FAILED tests/test_lab6_files.py::test_v13_stored_name_is_server_generated_and_private
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.pdf.exe-MZ]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[run.exe-MZ]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.sh-#!/bin/sh]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.html-<script>]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.pdf-not really a pdf]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.zip-not a zip]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[../x.zip-content6]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[b.zip-content7]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[c.zip-content8]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.txt-binary\x00data]
+FAILED tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[empty.txt-]
+FAILED tests/test_lab6_files.py::test_v13_size_limits - AssertionError: asser...
+FAILED tests/test_lab6_files.py::test_rejected_uploads_do_not_consume_attempts
+FAILED tests/test_lab6_files.py::test_lost_update_on_grading_detected - Asser...
+======================== 17 failed, 5 passed in 2.83s =========================

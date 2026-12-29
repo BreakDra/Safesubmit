@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · SafeSubmit</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">SafeSubmit</a>
+  {% if g.user %}
+  <nav>
+    <span class="who">{{ g.user.name }} · {{ g.user.role }}</span>
+    {% if g.user.role == 'student' %}
+      <a href="{{ url_for('assignments.index') }}">Bài tập</a>
+      <a href="{{ url_for('submissions.my') }}">Bài nộp của tôi</a>
+    {% elif g.user.role == 'teacher' %}
+      <a href="{{ url_for('assignments.index') }}">Bài tập</a>
+      <a href="{{ url_for('submissions.listing') }}">Bài nộp trong lớp</a>
+      <a href="{{ url_for('grading.export') }}">Xuất CSV</a>
+      <a href="{{ url_for('grading.backup') }}">Sao lưu</a>
+    {% elif g.user.role == 'admin' %}
+      <a href="{{ url_for('admin.users') }}">Tài khoản</a>
+      <a href="{{ url_for('admin.audit_log') }}">Nhật ký audit</a>
+    {% endif %}
+    <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit">Đăng xuất</button>
+    </form>
+  </nav>
+  {% else %}
+  <nav><a href="{{ url_for('auth.login_form') }}">Đăng nhập</a> <a href="{{ url_for('auth.register') }}">Đăng ký</a></nav>
+  {% endif %}
+</header>
+<main>
+<h1>{{ title }}</h1>
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

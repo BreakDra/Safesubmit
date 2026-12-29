@@ -1,0 +1,19 @@
+id,cong_cu,ma_quy_tac,vi_tri_v0,phat_hien,ket_luan,ly_do_va_bien_phap,lab,ma_loi
+T01,bandit,B403,safesubmit_v0.py:3,Import pickle,Thật sự và đã sửa,Bỏ pickle; sao lưu dùng JSON có lược đồ (app/dataio.py),7,V08
+T02,bandit,B105,safesubmit_v0.py:7,Khóa bí mật "dev" viết cứng,Thật sự và đã sửa,Khóa lấy từ SS_SECRET_KEY; ≥ 32 ký tự; không có mặc định (app/config.py),5,V11
+T03,bandit,B324,safesubmit_v0.py:47,MD5 băm mật khẩu mới,Thật sự và đã sửa,Lưu scrypt; MD5 chỉ so sánh để di trú và băm lại ngay (app/security.py),5,V03
+T04,bandit,B608,safesubmit_v0.py:55,Nối chuỗi SQL đăng nhập,Thật sự và đã sửa,Truy vấn tham số `?` (app/services.py:authenticate),4,V01
+T05,bandit,B324,safesubmit_v0.py:56,MD5 trong điều kiện đăng nhập,Thật sự và đã sửa,Như T03,5,V03
+T06,bandit,B608,safesubmit_v0.py:113,Nối chuỗi SQL tìm kiếm,Thật sự và đã sửa,LIKE tham số hóa + like_escape + ESCAPE (app/services.py:search),4,V01
+T07,bandit,B301,safesubmit_v0.py:134,pickle.loads trên dữ liệu người dùng,Thật sự và đã sửa,Như T01,7,V08
+T08,bandit,B201,safesubmit_v0.py:146,app.run(debug=True),Thật sự và đã sửa,Không debug; app/__main__.py bind 127.0.0.1,8,V10
+T09,ruff,S105,safesubmit_v0.py:7,Như T02,Thật sự và đã sửa,Như T02,5,V11
+T10,ruff,S324,safesubmit_v0.py:47/56,Như T03/T05,Thật sự và đã sửa,Như T03,5,V03
+T11,ruff,S608,safesubmit_v0.py:55/113,Như T04/T06,Thật sự và đã sửa,Như T04/T06,4,V01
+T12,ruff,S301,safesubmit_v0.py:134,Như T07,Thật sự và đã sửa,Như T07,7,V08
+T13,ruff,S201,safesubmit_v0.py:146,Như T08,Thật sự và đã sửa,Như T08,8,V10
+T14,ruff,E401/F401,safesubmit_v0.py:3,Import thừa (csv/io) và nhiều import trên một dòng,Thật sự và đã sửa,Module viết lại; ruff sạch trên app/ và ssctl.py,2,—
+T15,ruff,E501,toàn bộ,Dòng dài quá 88 ký tự,Chấp nhận,Đặt line-length=120 trong ruff.toml (quy ước của nhóm); không cần đổi mã,8,—
+T16,bandit,B324 (usedforsecurity),app/security.py:verify_password,MD5 còn trong mã để so sánh di trú,Chấp nhận,Có chủ đích: chỉ so sánh khi đăng nhập, đặt usedforsecurity=False; không lưu MD5 mới; ghi trong ADR-1,5,V03
+T17,ruff,B017 (tests),tests/test_lab5_access.py:110,assertRaises(Exception) trong bộ test chung,Dương tính giả,Bộ test chung không sửa (quy định của đề tài); ruff loại trừ tests/,8,—
+T18,bandit/ruff,B310/S310,scripts/dast_lite.py:49,urlopen trên URL,Dương tính giả,URL luôn là http://127.0.0.1:<cổng> do chính script chọn; không nhận URL từ đầu vào ngoài; có chú thích noqa/nosec kèm lý do,8,—

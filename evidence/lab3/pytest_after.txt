@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\Downloads\A_SafeSubmit_SinhVien\A_SafeSubmit_SinhVien\starter
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 22 items
+
+tests/test_lab3_input.py::test_v16_notice_cannot_read_attributes PASSED  [  4%]
+tests/test_lab3_input.py::test_v16_notice_never_evaluates_braces[{user.__init__.__globals__[app].secret_key}] PASSED [  9%]
+tests/test_lab3_input.py::test_v16_notice_never_evaluates_braces[{user.__class__.__mro__}] PASSED [ 13%]
+tests/test_lab3_input.py::test_v16_notice_never_evaluates_braces[{0.__class__}] PASSED [ 18%]
+tests/test_lab3_input.py::test_v04_download_by_name_cannot_escape PASSED [ 22%]
+tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[../evil.txt] PASSED [ 27%]
+tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[../../evil.txt] PASSED [ 31%]
+tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[..\\evil.txt] PASSED [ 36%]
+tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[/tmp/evil.txt] PASSED [ 40%]
+tests/test_lab3_input.py::test_failed_login_logged_and_sanitized PASSED  [ 45%]
+tests/test_lab3_input.py::test_validators_username_rejects[] PASSED      [ 50%]
+tests/test_lab3_input.py::test_validators_username_rejects[ab] PASSED    [ 54%]
+tests/test_lab3_input.py::test_validators_username_rejects[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 59%]
+tests/test_lab3_input.py::test_validators_username_rejects[a b] PASSED   [ 63%]
+tests/test_lab3_input.py::test_validators_username_rejects[ad\nmin] PASSED [ 68%]
+tests/test_lab3_input.py::test_validators_username_rejects[../etc] PASSED [ 72%]
+tests/test_lab3_input.py::test_validators_username_rejects[a\x00b] PASSED [ 77%]
+tests/test_lab3_input.py::test_validators_username_rejects[admin\n] PASSED [ 81%]
+tests/test_lab3_input.py::test_validators_username_accepts PASSED        [ 86%]
+tests/test_lab3_input.py::test_validators_resolve_inside_blocks_traversal PASSED [ 90%]
+tests/test_lab3_input.py::test_validators_render_notice_braces_inert PASSED [ 95%]
+tests/test_lab3_input.py::test_validators_log_safe PASSED                [100%]
+
+============================= 22 passed in 4.47s ==============================

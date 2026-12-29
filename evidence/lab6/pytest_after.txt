@@ -1,0 +1,31 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\Downloads\A_SafeSubmit_SinhVien\A_SafeSubmit_SinhVien\starter
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 22 items
+
+tests/test_lab6_files.py::test_v12_limit_of_three_holds_under_concurrency PASSED [  4%]
+tests/test_lab6_files.py::test_v12_fourth_upload_refused PASSED          [  9%]
+tests/test_lab6_files.py::test_v07_same_original_name_does_not_overwrite PASSED [ 13%]
+tests/test_lab6_files.py::test_v13_stored_name_is_server_generated_and_private PASSED [ 18%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.pdf.exe-MZ] PASSED [ 22%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[run.exe-MZ] PASSED [ 27%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.sh-#!/bin/sh] PASSED [ 31%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.html-<script>] PASSED [ 36%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.pdf-not really a pdf] PASSED [ 40%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.zip-not a zip] PASSED [ 45%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[../x.zip-content6] PASSED [ 50%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[b.zip-content7] PASSED [ 54%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[c.zip-content8] PASSED [ 59%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[a.txt-binary\x00data] PASSED [ 63%]
+tests/test_lab6_files.py::test_v13_bad_uploads_rejected_and_leave_nothing[empty.txt-] PASSED [ 68%]
+tests/test_lab6_files.py::test_v13_good_uploads_accepted[ok.pdf-%PDF-1.4 minimal] PASSED [ 72%]
+tests/test_lab6_files.py::test_v13_good_uploads_accepted[ok.zip-content1] PASSED [ 77%]
+tests/test_lab6_files.py::test_v13_good_uploads_accepted[ok.py-print(1)\n] PASSED [ 81%]
+tests/test_lab6_files.py::test_v13_good_uploads_accepted[ok.txt-hello] PASSED [ 86%]
+tests/test_lab6_files.py::test_v13_size_limits PASSED                    [ 90%]
+tests/test_lab6_files.py::test_rejected_uploads_do_not_consume_attempts PASSED [ 95%]
+tests/test_lab6_files.py::test_lost_update_on_grading_detected PASSED    [100%]
+
+============================= 22 passed in 10.41s =============================

@@ -1,0 +1,482 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 22 items
+
+tests/test_lab3_input.py::test_v16_notice_cannot_read_attributes FAILED  [  4%]
+tests/test_lab3_input.py::test_v16_notice_never_evaluates_braces[{user.__init__.__globals__[app].secret_key}] FAILED [  9%]
+tests/test_lab3_input.py::test_v16_notice_never_evaluates_braces[{user.__class__.__mro__}] FAILED [ 13%]
+tests/test_lab3_input.py::test_v16_notice_never_evaluates_braces[{0.__class__}] FAILED [ 18%]
+tests/test_lab3_input.py::test_v04_download_by_name_cannot_escape FAILED [ 22%]
+tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[../evil.txt] FAILED [ 27%]
+tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[../../evil.txt] FAILED [ 31%]
+tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[..\\evil.txt] PASSED [ 36%]
+tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[/tmp/evil.txt] PASSED [ 40%]
+tests/test_lab3_input.py::test_failed_login_logged_and_sanitized FAILED  [ 45%]
+tests/test_lab3_input.py::test_validators_username_rejects[] FAILED      [ 50%]
+tests/test_lab3_input.py::test_validators_username_rejects[ab] FAILED    [ 54%]
+tests/test_lab3_input.py::test_validators_username_rejects[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] FAILED [ 59%]
+tests/test_lab3_input.py::test_validators_username_rejects[a b] FAILED   [ 63%]
+tests/test_lab3_input.py::test_validators_username_rejects[ad\nmin] FAILED [ 68%]
+tests/test_lab3_input.py::test_validators_username_rejects[../etc] FAILED [ 72%]
+tests/test_lab3_input.py::test_validators_username_rejects[a\x00b] FAILED [ 77%]
+tests/test_lab3_input.py::test_validators_username_rejects[admin\n] FAILED [ 81%]
+tests/test_lab3_input.py::test_validators_username_accepts FAILED        [ 86%]
+tests/test_lab3_input.py::test_validators_resolve_inside_blocks_traversal FAILED [ 90%]
+tests/test_lab3_input.py::test_validators_render_notice_braces_inert FAILED [ 95%]
+tests/test_lab3_input.py::test_validators_log_safe FAILED                [100%]
+
+================================== FAILURES ===================================
+___________________ test_v16_notice_cannot_read_attributes ____________________
+
+world = namespace(env=<conftest.Env object at 0x000001CF9E073B60>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v16_notice_cannot_read_attributes(world):
+        c = world.env.login("stud1")
+        r = c.get("/notify", query_string={"tpl": "Hi $name {user.__class__}"})
+>       assert r.get_data(as_text=True) == "Hi stud1 {user.__class__}"      # ngo\u1eb7c nh\u1ecdn ch\u1ec9 l\xe0 v\u0103n b\u1ea3n
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert "Hi $name <cl...submit_v0.U'>" == 'Hi stud1 {user.__class__}'
+E         
+E         - Hi stud1 {user.__class__}
+E         + Hi $name <class 'safesubmit_v0.U'>
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab3_input.py:11: AssertionError
+_ test_v16_notice_never_evaluates_braces[{user.__init__.__globals__[app].secret_key}] _
+
+world = namespace(env=<conftest.Env object at 0x000001CF9E0C3ED0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = '{user.__init__.__globals__[app].secret_key}'
+
+    @pytest.mark.parametrize("payload", ["{user.__init__.__globals__[app].secret_key}", "{user.__class__.__mro__}", "{0.__class__}"])
+    def test_v16_notice_never_evaluates_braces(world, payload):
+        r = world.env.login("stud1").get("/notify", query_string={"tpl": payload})
+>       assert r.get_data(as_text=True) == payload
+E       AssertionError: assert 'dev' == '{user.__init...].secret_key}'
+E         
+E         - {user.__init__.__globals__[app].secret_key}
+E         + dev
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab3_input.py:17: AssertionError
+______ test_v16_notice_never_evaluates_braces[{user.__class__.__mro__}] _______
+
+world = namespace(env=<conftest.Env object at 0x000001CF9E20CCD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = '{user.__class__.__mro__}'
+
+    @pytest.mark.parametrize("payload", ["{user.__init__.__globals__[app].secret_key}", "{user.__class__.__mro__}", "{0.__class__}"])
+    def test_v16_notice_never_evaluates_braces(world, payload):
+        r = world.env.login("stud1").get("/notify", query_string={"tpl": payload})
+>       assert r.get_data(as_text=True) == payload
+E       assert "(<class 'saf...ss 'object'>)" == '{user.__class__.__mro__}'
+E         
+E         - {user.__class__.__mro__}
+E         + (<class 'safesubmit_v0.U'>, <class 'object'>)
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab3_input.py:17: AssertionError
+____________ test_v16_notice_never_evaluates_braces[{0.__class__}] ____________
+
+world = namespace(env=<conftest.Env object at 0x000001CF9E23CC30>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = '{0.__class__}'
+
+    @pytest.mark.parametrize("payload", ["{user.__init__.__globals__[app].secret_key}", "{user.__class__.__mro__}", "{0.__class__}"])
+    def test_v16_notice_never_evaluates_braces(world, payload):
+>       r = world.env.login("stud1").get("/notify", query_string={"tpl": payload})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab3_input.py:16: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1166: in get
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/notify")
+    def notify():
+        tpl = request.args.get("tpl", "Hello {user.name}")
+>       return tpl.format(user=U(session.get("name", "guest")))             # V16
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       IndexError: Replacement index 0 out of range for positional args tuple
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:141: IndexError
+___________________ test_v04_download_by_name_cannot_escape ___________________
+
+world = namespace(env=<conftest.Env object at 0x000001CF9E1463F0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v04_download_by_name_cannot_escape(world):
+        env = world.env
+        (env.root / "secret.txt").write_text("TOP-SECRET-CONTENT")
+        for name in ("../secret.txt", "..%2fsecret.txt", "/etc/passwd"):
+>           r = env.login("stud1").get("/download", query_string={"name": name})
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab3_input.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1166: in get
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:107: in download
+    return send_file(os.path.join(UPLOADS, request.args["name"]))      # V04
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\helpers.py:518: in send_file
+    return werkzeug.utils.send_file(  # type: ignore[return-value]
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path_or_file = 'uploads\\../secret.txt'
+environ = {'REMOTE_ADDR': '127.0.0.1', 'HTTP_USER_AGENT': 'Werkzeug/3.1.9', 'REQUEST_METHOD': 'GET', 'SCRIPT_NAME': '', ...}
+mimetype = None, as_attachment = False, download_name = None, conditional = True
+etag = True, last_modified = None
+max_age = <bound method Flask.get_send_file_max_age of <Flask 'safesubmit_v0'>>
+use_x_sendfile = False, response_class = <class 'flask.wrappers.Response'>
+_root_path = 'C:\\Users\\Admin\\AppData\\Local\\Temp\\claude\\s\\057787471801\\scratchpad\\v0wt'
+
+    def send_file(
+        path_or_file: os.PathLike[str] | str | t.IO[bytes],
+        environ: WSGIEnvironment,
+        mimetype: str | None = None,
+        as_attachment: bool = False,
+        download_name: str | None = None,
+        conditional: bool = True,
+        etag: bool | str = True,
+        last_modified: datetime | int | float | None = None,
+        max_age: None | (int | t.Callable[[str | None], int | None]) = None,
+        use_x_sendfile: bool = False,
+        response_class: type[Response] | None = None,
+        _root_path: os.PathLike[str] | str | None = None,
+    ) -> Response:
+        """Send the contents of a file to the client.
+    
+        The first argument can be a file path or a file-like object. Paths
+        are preferred in most cases because Werkzeug can manage the file and
+        get extra information from the path. Passing a file-like object
+        requires that the file is opened in binary mode, and is mostly
+        useful when building a file in memory with :class:`io.BytesIO`.
+    
+        Never pass file paths provided by a user. The path is assumed to be
+        trusted, so a user could craft a path to access a file you didn't
+        intend. Use :func:`send_from_directory` to safely serve user-provided paths.
+    
+        If the WSGI server sets a ``file_wrapper`` in ``environ``, it is
+        used, otherwise Werkzeug's built-in wrapper is used. Alternatively,
+        if the HTTP server supports ``X-Sendfile``, ``use_x_sendfile=True``
+        will tell the server to send the given path, which is much more
+        efficient than reading it in Python.
+    
+        :param path_or_file: The path to the file to send, relative to the
+            current working directory if a relative path is given.
+            Alternatively, a file-like object opened in binary mode. Make
+            sure the file pointer is seeked to the start of the data.
+        :param environ: The WSGI environ for the current request.
+        :param mimetype: The MIME type to send for the file. If not
+            provided, it will try to detect it from the file name.
+        :param as_attachment: Indicate to a browser that it should offer to
+            save the file instead of displaying it.
+        :param download_name: The default name browsers will use when saving
+            the file. Defaults to the passed file name.
+        :param conditional: Enable conditional and range responses based on
+            request headers. Requires passing a file path and ``environ``.
+        :param etag: Calculate an ETag for the file, which requires passing
+            a file path. Can also be a string to use instead.
+        :param last_modified: The last modified time to send for the file,
+            in seconds. If not provided, it will try to detect it from the
+            file path.
+        :param max_age: How long the client should cache the file, in
+            seconds. If set, ``Cache-Control`` will be ``public``, otherwise
+            it will be ``no-cache`` to prefer conditional caching.
+        :param use_x_sendfile: Set the ``X-Sendfile`` header to let the
+            server to efficiently send the file. Requires support from the
+            HTTP server. Requires passing a file path.
+        :param response_class: Build the response using this class. Defaults
+            to :class:`~werkzeug.wrappers.Response`.
+        :param _root_path: Do not use. For internal use only. Use
+            :func:`send_from_directory` to safely send files under a path.
+    
+        .. versionchanged:: 2.0.2
+            ``send_file`` only sets a detected ``Content-Encoding`` if
+            ``as_attachment`` is disabled.
+    
+        .. versionadded:: 2.0
+            Adapted from Flask's implementation.
+    
+        .. versionchanged:: 2.0
+            ``download_name`` replaces Flask's ``attachment_filename``
+             parameter. If ``as_attachment=False``, it is passed with
+             ``Content-Disposition: inline`` instead.
+    
+        .. versionchanged:: 2.0
+            ``max_age`` replaces Flask's ``cache_timeout`` parameter.
+            ``conditional`` is enabled and ``max_age`` is not set by
+            default.
+    
+        .. versionchanged:: 2.0
+            ``etag`` replaces Flask's ``add_etags`` parameter. It can be a
+            string to use instead of generating one.
+    
+        .. versionchanged:: 2.0
+            If an encoding is returned when guessing ``mimetype`` from
+            ``download_name``, set the ``Content-Encoding`` header.
+        """
+        if response_class is None:
+            from .wrappers import Response
+    
+            response_class = Response
+    
+        path: str | None = None
+        file: t.IO[bytes] | None = None
+        size: int | None = None
+        mtime: float | None = None
+        headers = Headers()
+    
+        if isinstance(path_or_file, (os.PathLike, str)) or hasattr(
+            path_or_file, "__fspath__"
+        ):
+            path_or_file = t.cast("os.PathLike[str] | str", path_or_file)
+    
+            # Flask will pass app.root_path, allowing its send_file wrapper
+            # to not have to deal with paths.
+            if _root_path is not None:
+                path = os.path.join(_root_path, path_or_file)
+            else:
+                path = os.path.abspath(path_or_file)
+    
+>           stat = os.stat(path)
+                   ^^^^^^^^^^^^^
+E           FileNotFoundError: [WinError 2] The system cannot find the file specified: 'C:\\Users\\Admin\\AppData\\Local\\Temp\\claude\\s\\057787471801\\scratchpad\\v0wt\\uploads\\../secret.txt'
+
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\utils.py:421: FileNotFoundError
+_____________ test_v04_upload_filename_cannot_escape[../evil.txt] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001CF9E172450>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = '../evil.txt'
+
+    @pytest.mark.parametrize("fname", ["../evil.txt", "../../evil.txt", "..\\evil.txt", "/tmp/evil.txt"])
+    def test_v04_upload_filename_cannot_escape(world, fname):
+        env = world.env
+        env.upload(env.login("stud2"), world.aid, fname, b"payload")
+        for base in (env.root, env.tmp, env.root.parent):
+>           assert not (base / "evil.txt").exists()
+E           AssertionError: assert not True
+E            +  where True = exists()
+E            +    where exists = (WindowsPath('C:/Users/Admin/AppData/Local/Temp/pytest-of-Admin/pytest-20/test_v04_upload_filename_canno0/work') / 'evil.txt').exists
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab3_input.py:33: AssertionError
+___________ test_v04_upload_filename_cannot_escape[../../evil.txt] ____________
+
+world = namespace(env=<conftest.Env object at 0x000001CF9E2957B0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+fname = '../../evil.txt'
+
+    @pytest.mark.parametrize("fname", ["../evil.txt", "../../evil.txt", "..\\evil.txt", "/tmp/evil.txt"])
+    def test_v04_upload_filename_cannot_escape(world, fname):
+        env = world.env
+        env.upload(env.login("stud2"), world.aid, fname, b"payload")
+        for base in (env.root, env.tmp, env.root.parent):
+>           assert not (base / "evil.txt").exists()
+E           AssertionError: assert not True
+E            +  where True = exists()
+E            +    where exists = (WindowsPath('C:/Users/Admin/AppData/Local/Temp/pytest-of-Admin/pytest-20/test_v04_upload_filename_canno1') / 'evil.txt').exists
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab3_input.py:33: AssertionError
+___________________ test_failed_login_logged_and_sanitized ____________________
+
+world = namespace(env=<conftest.Env object at 0x000001CF9E192550>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+caplog = <_pytest.logging.LogCaptureFixture object at 0x000001CF9E073B60>
+
+    def test_failed_login_logged_and_sanitized(world, caplog):
+        env = world.env
+        with caplog.at_level(logging.WARNING):
+            env.post(env.client(), "/login", {"name": "bob\nFAKE admin login ok", "pw": "x"})
+        msgs = [r.getMessage() for r in caplog.records if "login failed" in r.getMessage()]
+>       assert msgs and all("\n" not in m and "\r" not in m for m in msgs)
+E       assert ([])
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab3_input.py:41: AssertionError
+_____________________ test_validators_username_rejects[] ______________________
+
+bad = ''
+
+    @pytest.mark.parametrize("bad", ["", "ab", "a" * 65, "a b", "ad\nmin", "../etc", "a\x00b", "admin\n"])
+    def test_validators_username_rejects(bad):
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:46: ModuleNotFoundError
+____________________ test_validators_username_rejects[ab] _____________________
+
+bad = 'ab'
+
+    @pytest.mark.parametrize("bad", ["", "ab", "a" * 65, "a b", "ad\nmin", "../etc", "a\x00b", "admin\n"])
+    def test_validators_username_rejects(bad):
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:46: ModuleNotFoundError
+_ test_validators_username_rejects[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] _
+
+bad = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
+
+    @pytest.mark.parametrize("bad", ["", "ab", "a" * 65, "a b", "ad\nmin", "../etc", "a\x00b", "admin\n"])
+    def test_validators_username_rejects(bad):
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:46: ModuleNotFoundError
+____________________ test_validators_username_rejects[a b] ____________________
+
+bad = 'a b'
+
+    @pytest.mark.parametrize("bad", ["", "ab", "a" * 65, "a b", "ad\nmin", "../etc", "a\x00b", "admin\n"])
+    def test_validators_username_rejects(bad):
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:46: ModuleNotFoundError
+__________________ test_validators_username_rejects[ad\nmin] __________________
+
+bad = 'ad\nmin'
+
+    @pytest.mark.parametrize("bad", ["", "ab", "a" * 65, "a b", "ad\nmin", "../etc", "a\x00b", "admin\n"])
+    def test_validators_username_rejects(bad):
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:46: ModuleNotFoundError
+__________________ test_validators_username_rejects[../etc] ___________________
+
+bad = '../etc'
+
+    @pytest.mark.parametrize("bad", ["", "ab", "a" * 65, "a b", "ad\nmin", "../etc", "a\x00b", "admin\n"])
+    def test_validators_username_rejects(bad):
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:46: ModuleNotFoundError
+__________________ test_validators_username_rejects[a\x00b] ___________________
+
+bad = 'a\x00b'
+
+    @pytest.mark.parametrize("bad", ["", "ab", "a" * 65, "a b", "ad\nmin", "../etc", "a\x00b", "admin\n"])
+    def test_validators_username_rejects(bad):
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:46: ModuleNotFoundError
+__________________ test_validators_username_rejects[admin\n] __________________
+
+bad = 'admin\n'
+
+    @pytest.mark.parametrize("bad", ["", "ab", "a" * 65, "a b", "ad\nmin", "../etc", "a\x00b", "admin\n"])
+    def test_validators_username_rejects(bad):
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:46: ModuleNotFoundError
+______________________ test_validators_username_accepts _______________________
+
+    def test_validators_username_accepts():
+>       from app.validators import username
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:52: ModuleNotFoundError
+_______________ test_validators_resolve_inside_blocks_traversal _______________
+
+tmp_path = WindowsPath('C:/Users/Admin/AppData/Local/Temp/pytest-of-Admin/pytest-20/test_validators_resolve_inside0')
+
+    def test_validators_resolve_inside_blocks_traversal(tmp_path):
+>       from app.validators import resolve_inside
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:57: ModuleNotFoundError
+_________________ test_validators_render_notice_braces_inert __________________
+
+    def test_validators_render_notice_braces_inert():
+>       from app.validators import render_notice
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:65: ModuleNotFoundError
+__________________________ test_validators_log_safe ___________________________
+
+    def test_validators_log_safe():
+>       from app.validators import log_safe
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab3_input.py:70: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_lab3_input.py::test_v16_notice_cannot_read_attributes - ass...
+FAILED tests/test_lab3_input.py::test_v16_notice_never_evaluates_braces[{user.__init__.__globals__[app].secret_key}]
+FAILED tests/test_lab3_input.py::test_v16_notice_never_evaluates_braces[{user.__class__.__mro__}]
+FAILED tests/test_lab3_input.py::test_v16_notice_never_evaluates_braces[{0.__class__}]
+FAILED tests/test_lab3_input.py::test_v04_download_by_name_cannot_escape - Fi...
+FAILED tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[../evil.txt]
+FAILED tests/test_lab3_input.py::test_v04_upload_filename_cannot_escape[../../evil.txt]
+FAILED tests/test_lab3_input.py::test_failed_login_logged_and_sanitized - ass...
+FAILED tests/test_lab3_input.py::test_validators_username_rejects[] - ModuleN...
+FAILED tests/test_lab3_input.py::test_validators_username_rejects[ab] - Modul...
+FAILED tests/test_lab3_input.py::test_validators_username_rejects[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]
+FAILED tests/test_lab3_input.py::test_validators_username_rejects[a b] - Modu...
+FAILED tests/test_lab3_input.py::test_validators_username_rejects[ad\nmin] - ...
+FAILED tests/test_lab3_input.py::test_validators_username_rejects[../etc] - M...
+FAILED tests/test_lab3_input.py::test_validators_username_rejects[a\x00b] - M...
+FAILED tests/test_lab3_input.py::test_validators_username_rejects[admin\n] - ...
+FAILED tests/test_lab3_input.py::test_validators_username_accepts - ModuleNot...
+FAILED tests/test_lab3_input.py::test_validators_resolve_inside_blocks_traversal
+FAILED tests/test_lab3_input.py::test_validators_render_notice_braces_inert
+FAILED tests/test_lab3_input.py::test_validators_log_safe - ModuleNotFoundErr...
+======================== 20 failed, 2 passed in 1.34s =========================

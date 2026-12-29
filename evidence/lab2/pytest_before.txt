@@ -1,0 +1,25 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 8 items / 5 deselected / 3 selected
+
+tests/test_lab1_2_baseline.py::test_lab2_mutating_routes_are_post_only PASSED [ 33%]
+tests/test_lab1_2_baseline.py::test_lab2_uploads_outside_static_folder PASSED [ 66%]
+tests/test_lab1_2_baseline.py::test_lab2_design_documents_present FAILED [100%]
+
+================================== FAILURES ===================================
+_____________________ test_lab2_design_documents_present ______________________
+
+    def test_lab2_design_documents_present():
+        design = (TREE / "docs" / "design.md")
+>       assert design.exists()
+E       AssertionError: assert False
+E        +  where False = exists()
+E        +    where exists = WindowsPath('C:/Users/Admin/AppData/Local/Temp/claude/s/057787471801/scratchpad/v0wt/docs/design.md').exists
+
+tests\test_lab1_2_baseline.py:52: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_lab1_2_baseline.py::test_lab2_design_documents_present - As...
+================== 1 failed, 2 passed, 5 deselected in 0.51s ==================

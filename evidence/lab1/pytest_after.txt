@@ -1,0 +1,14 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\Downloads\A_SafeSubmit_SinhVien\A_SafeSubmit_SinhVien\starter
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 8 items / 3 deselected / 5 selected
+
+tests/test_lab1_2_baseline.py::test_lab1_register_and_login PASSED       [ 20%]
+tests/test_lab1_2_baseline.py::test_lab1_student_sees_own_submission PASSED [ 40%]
+tests/test_lab1_2_baseline.py::test_lab1_teacher_grades PASSED           [ 60%]
+tests/test_lab1_2_baseline.py::test_lab1_search_by_student_name PASSED   [ 80%]
+tests/test_lab1_2_baseline.py::test_lab1_export_contains_scores PASSED   [100%]
+
+======================= 5 passed, 3 deselected in 1.86s =======================

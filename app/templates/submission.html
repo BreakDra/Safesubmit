@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<dl>
+  <dt>Bài tập</dt><dd>{{ s.title }}</dd>
+  <dt>Sinh viên</dt><dd>{{ s.student }}</dd>
+  <dt>Tệp</dt><dd>{{ s.filename }}</dd>
+  <dt>Ghi chú</dt><dd>{{ s.comment }}</dd>
+  <dt>Điểm</dt><dd>{% if s.score is none %}chưa chấm{% else %}{{ s.score }} / {{ s.max_score }}{% endif %}</dd>
+  <dt>Nhận xét</dt><dd>{{ s.feedback }}</dd>
+</dl>
+<p><a href="{{ url_for('submissions.download', sid=s.id) }}">Tải tệp</a></p>
+{% endblock %}

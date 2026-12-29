@@ -1,0 +1,2 @@
+# Phụ thuộc trực tiếp (Lab 7, Bước 4). Khóa đầy đủ: requirements.txt
+flask>=3.1,<4

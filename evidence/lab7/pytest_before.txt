@@ -1,0 +1,2280 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Admin\AppData\Local\Programs\Python\Python313\python.exe
+hypothesis profile 'default'
+rootdir: C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt
+plugins: hypothesis-6.170.28, platformdirs-4.14.10
+collecting ... collected 62 items
+
+tests/test_lab7_data.py::test_v09_valid_scores_accepted[0-0.0] PASSED    [  1%]
+tests/test_lab7_data.py::test_v09_valid_scores_accepted[100-100.0] PASSED [  3%]
+tests/test_lab7_data.py::test_v09_valid_scores_accepted[99.5-99.5] FAILED [  4%]
+tests/test_lab7_data.py::test_v09_valid_scores_accepted[99.995-100.0] FAILED [  6%]
+tests/test_lab7_data.py::test_v09_valid_scores_accepted[42.07-42.07] FAILED [  8%]
+tests/test_lab7_data.py::test_v09_valid_scores_accepted[ 7 -7.0] PASSED  [  9%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[100.01] FAILED [ 11%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[-1] FAILED [ 12%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[NaN] FAILED [ 14%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[Infinity] FAILED [ 16%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[1e999] FAILED [ 17%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[] FAILED [ 19%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[\uff15] FAILED [ 20%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[s7] FAILED [ 22%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[ ] FAILED [ 24%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[1_0] FAILED [ 25%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[0x10] FAILED [ 27%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[5;] FAILED [ 29%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[1,5] FAILED [ 30%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[+-3] FAILED [ 32%]
+tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[\u0661\u0662] FAILED [ 33%]
+tests/test_lab7_data.py::test_v09_score_bounded_by_assignment_max FAILED [ 35%]
+tests/test_lab7_data.py::test_v09_pagination_bounds[page=1&size=5-200] FAILED [ 37%]
+tests/test_lab7_data.py::test_v09_pagination_bounds[page=-1-400] FAILED  [ 38%]
+tests/test_lab7_data.py::test_v09_pagination_bounds[page=0-400] FAILED   [ 40%]
+tests/test_lab7_data.py::test_v09_pagination_bounds[size=1000-400] FAILED [ 41%]
+tests/test_lab7_data.py::test_v09_pagination_bounds[page=abc-400] FAILED [ 43%]
+tests/test_lab7_data.py::test_v09_pagination_bounds[page=99999999999999999999-400] FAILED [ 45%]
+tests/test_lab7_data.py::test_v09_pagination_bounds[size=0-400] FAILED   [ 46%]
+tests/test_lab7_data.py::test_v08_pickle_backup_rejected_and_never_executed FAILED [ 48%]
+tests/test_lab7_data.py::test_v08_json_backup_roundtrip FAILED           [ 50%]
+tests/test_lab7_data.py::test_v08_json_import_is_all_or_nothing FAILED   [ 51%]
+tests/test_lab7_data.py::test_v08_malformed_backups_rejected[not json] FAILED [ 53%]
+tests/test_lab7_data.py::test_v08_malformed_backups_rejected[{"a": 1}] FAILED [ 54%]
+tests/test_lab7_data.py::test_v08_malformed_backups_rejected[[{"user":"stud1","assignment":1,"score":"5","extra":1}]] FAILED [ 56%]
+tests/test_lab7_data.py::test_v08_malformed_backups_rejected[[{"user":"stud1","assignment":true,"score":"5"}]] FAILED [ 58%]
+tests/test_lab7_data.py::test_v08_malformed_backups_rejected[payload4] FAILED [ 59%]
+tests/test_lab7_data.py::test_v08_malformed_backups_rejected[\xff\xfe\x00] FAILED [ 61%]
+tests/test_lab7_data.py::test_v08_malformed_backups_rejected[payload6] FAILED [ 62%]
+tests/test_lab7_data.py::test_v08_malformed_backups_rejected[[{"user":"../x","assignment":1,"score":"1"}]] FAILED [ 64%]
+tests/test_lab7_data.py::test_v08_malformed_backups_rejected[[{"user":"nobody","assignment":1,"score":"1"}]] FAILED [ 66%]
+tests/test_lab7_data.py::test_v08_teacher_cannot_import_into_other_teachers_class FAILED [ 67%]
+tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[=1+1] FAILED [ 69%]
+tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[+1+1] FAILED [ 70%]
+tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[-2+3] FAILED [ 72%]
+tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[@SUM(A1)] FAILED [ 74%]
+tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[=HYPERLINK("http://x")] FAILED [ 75%]
+tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[a,"b] FAILED [ 77%]
+tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[plain] PASSED [ 79%]
+tests/test_lab7_data.py::test_v15_requirements_pinned_with_hashes FAILED [ 80%]
+tests/test_lab7_data.py::test_v09_parse_score_never_escapes_range FAILED [ 82%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[0-True] FAILED  [ 83%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[100-True] FAILED [ 85%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[99.995-True] FAILED [ 87%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[100.01-False] FAILED [ 88%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[-1-False] FAILED [ 90%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[NaN-False] FAILED [ 91%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[Infinity-False] FAILED [ 93%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[1e999-False] FAILED [ 95%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[-False] FAILED  [ 96%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[\uff15-False] FAILED [ 98%]
+tests/test_lab7_data.py::test_v09_parse_score_boundaries[s10-False] FAILED [100%]
+
+================================== FAILURES ===================================
+__________________ test_v09_valid_scores_accepted[99.5-99.5] __________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5451882D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '99.5', want = 99.5
+
+    @pytest.mark.parametrize("s,want", OK)
+    def test_v09_valid_scores_accepted(world, s, want):
+        env = world.env
+>       assert env.grade(env.login("teach1"), world.own, s).status_code == 200
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '99.5'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+________________ test_v09_valid_scores_accepted[99.995-100.0] _________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5451CC050>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '99.995', want = 100.0
+
+    @pytest.mark.parametrize("s,want", OK)
+    def test_v09_valid_scores_accepted(world, s, want):
+        env = world.env
+>       assert env.grade(env.login("teach1"), world.own, s).status_code == 200
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '99.995'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+_________________ test_v09_valid_scores_accepted[42.07-42.07] _________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5451CD480>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '42.07', want = 42.07
+
+    @pytest.mark.parametrize("s,want", OK)
+    def test_v09_valid_scores_accepted(world, s, want):
+        env = world.env
+>       assert env.grade(env.login("teach1"), world.own, s).status_code == 200
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:32: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '42.07'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+___________ test_v09_invalid_scores_rejected_and_unchanged[100.01] ____________
+
+world = namespace(env=<conftest.Env object at 0x000001A5451F6F10>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '100.01'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '100.01'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+_____________ test_v09_invalid_scores_rejected_and_unchanged[-1] ______________
+
+world = namespace(env=<conftest.Env object at 0x000001A5451F79B0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '-1'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+        r = env.grade(t, world.own, s)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:42: AssertionError
+_____________ test_v09_invalid_scores_rejected_and_unchanged[NaN] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001A545111D50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = 'NaN'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: 'NaN'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+__________ test_v09_invalid_scores_rejected_and_unchanged[Infinity] ___________
+
+world = namespace(env=<conftest.Env object at 0x000001A545111F50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = 'Infinity'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: 'Infinity'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+____________ test_v09_invalid_scores_rejected_and_unchanged[1e999] ____________
+
+world = namespace(env=<conftest.Env object at 0x000001A5451F9310>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '1e999'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '1e999'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+______________ test_v09_invalid_scores_rejected_and_unchanged[] _______________
+
+world = namespace(env=<conftest.Env object at 0x000001A5451F8B90>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = ''
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: ''
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+___________ test_v09_invalid_scores_rejected_and_unchanged[\uff15] ____________
+
+world = namespace(env=<conftest.Env object at 0x000001A545102970>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '\uff15'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+        r = env.grade(t, world.own, s)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:42: AssertionError
+_____________ test_v09_invalid_scores_rejected_and_unchanged[s7] ______________
+
+world = namespace(env=<conftest.Env object at 0x000001A545182C10>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+        score = int(request.form["score"])        # V09: no range check
+        c = db()
+>       c.execute("UPDATE submissions SET score=?, feedback=? WHERE id=?",
+                  (score, request.form["feedback"], sid))
+E       OverflowError: Python int too large to convert to SQLite INTEGER
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:99: OverflowError
+______________ test_v09_invalid_scores_rejected_and_unchanged[ ] ______________
+
+world = namespace(env=<conftest.Env object at 0x000001A54658A820>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = ' '
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: ' '
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+_____________ test_v09_invalid_scores_rejected_and_unchanged[1_0] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001A545215850>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '1_0'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+        r = env.grade(t, world.own, s)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:42: AssertionError
+____________ test_v09_invalid_scores_rejected_and_unchanged[0x10] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001A545215E50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '0x10'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '0x10'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+_____________ test_v09_invalid_scores_rejected_and_unchanged[5;] ______________
+
+world = namespace(env=<conftest.Env object at 0x000001A5464C8730>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '5;'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '5;'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+_____________ test_v09_invalid_scores_rejected_and_unchanged[1,5] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001A5451AB8B0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '1,5'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '1,5'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+_____________ test_v09_invalid_scores_rejected_and_unchanged[+-3] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001A5464B4730>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '+-3'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+>       r = env.grade(t, world.own, s)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '+-3'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+________ test_v09_invalid_scores_rejected_and_unchanged[\u0661\u0662] _________
+
+world = namespace(env=<conftest.Env object at 0x000001A54521FBB0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+s = '\u0661\u0662'
+
+    @pytest.mark.parametrize("s", BAD)
+    def test_v09_invalid_scores_rejected_and_unchanged(world, s):
+        env = world.env
+        t = env.login("teach1")
+        env.grade(t, world.own, "55")
+        r = env.grade(t, world.own, s)
+>       assert r.status_code == 400
+E       assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:42: AssertionError
+__________________ test_v09_score_bounded_by_assignment_max ___________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5451C7BF0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v09_score_bounded_by_assignment_max(world):
+        env = world.env
+        aid2 = env.make_assignment(world.t1, "Quiz", 50)
+        env.upload(env.login("stud1"), aid2, "q.txt", b"x")
+        sid = env.db("SELECT MAX(id) FROM submissions")[0][0]
+        t = env.login("teach1")
+>       assert env.grade(t, sid, "60").status_code == 400
+E       AssertionError: assert 200 == 400
+E        +  where 200 = <WrapperTestResponse streamed [200 OK]>.status_code
+E        +    where <WrapperTestResponse streamed [200 OK]> = grade(<FlaskClient <Flask 'safesubmit_v0'>>, 3, '60')
+E        +      where grade = <conftest.Env object at 0x000001A5451C7BF0>.grade
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:52: AssertionError
+________________ test_v09_pagination_bounds[page=1&size=5-200] ________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5462B8AD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+qs = 'page=1&size=5', want = 200
+
+    @pytest.mark.parametrize("qs,want", [("page=1&size=5", 200), ("page=-1", 400), ("page=0", 400), ("size=1000", 400),
+                                         ("page=abc", 400), ("page=99999999999999999999", 400), ("size=0", 400)])
+    def test_v09_pagination_bounds(world, qs, want):
+>       assert world.env.login("teach1").get("/submissions?" + qs).status_code == want
+E       AssertionError: assert 404 == 200
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(('/submissions?' + 'page=1&size=5'))
+E        +      where get = <FlaskClient <Flask 'safesubmit_v0'>>.get
+E        +        where <FlaskClient <Flask 'safesubmit_v0'>> = login('teach1')
+E        +          where login = <conftest.Env object at 0x000001A5462B8AD0>.login
+E        +            where <conftest.Env object at 0x000001A5462B8AD0> = namespace(env=<conftest.Env object at 0x000001A5462B8AD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).env
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:59: AssertionError
+___________________ test_v09_pagination_bounds[page=-1-400] ___________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5462B9AD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+qs = 'page=-1', want = 400
+
+    @pytest.mark.parametrize("qs,want", [("page=1&size=5", 200), ("page=-1", 400), ("page=0", 400), ("size=1000", 400),
+                                         ("page=abc", 400), ("page=99999999999999999999", 400), ("size=0", 400)])
+    def test_v09_pagination_bounds(world, qs, want):
+>       assert world.env.login("teach1").get("/submissions?" + qs).status_code == want
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(('/submissions?' + 'page=-1'))
+E        +      where get = <FlaskClient <Flask 'safesubmit_v0'>>.get
+E        +        where <FlaskClient <Flask 'safesubmit_v0'>> = login('teach1')
+E        +          where login = <conftest.Env object at 0x000001A5462B9AD0>.login
+E        +            where <conftest.Env object at 0x000001A5462B9AD0> = namespace(env=<conftest.Env object at 0x000001A5462B9AD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).env
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:59: AssertionError
+___________________ test_v09_pagination_bounds[page=0-400] ____________________
+
+world = namespace(env=<conftest.Env object at 0x000001A546349D50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+qs = 'page=0', want = 400
+
+    @pytest.mark.parametrize("qs,want", [("page=1&size=5", 200), ("page=-1", 400), ("page=0", 400), ("size=1000", 400),
+                                         ("page=abc", 400), ("page=99999999999999999999", 400), ("size=0", 400)])
+    def test_v09_pagination_bounds(world, qs, want):
+>       assert world.env.login("teach1").get("/submissions?" + qs).status_code == want
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(('/submissions?' + 'page=0'))
+E        +      where get = <FlaskClient <Flask 'safesubmit_v0'>>.get
+E        +        where <FlaskClient <Flask 'safesubmit_v0'>> = login('teach1')
+E        +          where login = <conftest.Env object at 0x000001A546349D50>.login
+E        +            where <conftest.Env object at 0x000001A546349D50> = namespace(env=<conftest.Env object at 0x000001A546349D50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).env
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:59: AssertionError
+__________________ test_v09_pagination_bounds[size=1000-400] __________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5462BB850>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+qs = 'size=1000', want = 400
+
+    @pytest.mark.parametrize("qs,want", [("page=1&size=5", 200), ("page=-1", 400), ("page=0", 400), ("size=1000", 400),
+                                         ("page=abc", 400), ("page=99999999999999999999", 400), ("size=0", 400)])
+    def test_v09_pagination_bounds(world, qs, want):
+>       assert world.env.login("teach1").get("/submissions?" + qs).status_code == want
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(('/submissions?' + 'size=1000'))
+E        +      where get = <FlaskClient <Flask 'safesubmit_v0'>>.get
+E        +        where <FlaskClient <Flask 'safesubmit_v0'>> = login('teach1')
+E        +          where login = <conftest.Env object at 0x000001A5462BB850>.login
+E        +            where <conftest.Env object at 0x000001A5462BB850> = namespace(env=<conftest.Env object at 0x000001A5462BB850>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).env
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:59: AssertionError
+__________________ test_v09_pagination_bounds[page=abc-400] ___________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5462B9150>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+qs = 'page=abc', want = 400
+
+    @pytest.mark.parametrize("qs,want", [("page=1&size=5", 200), ("page=-1", 400), ("page=0", 400), ("size=1000", 400),
+                                         ("page=abc", 400), ("page=99999999999999999999", 400), ("size=0", 400)])
+    def test_v09_pagination_bounds(world, qs, want):
+>       assert world.env.login("teach1").get("/submissions?" + qs).status_code == want
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(('/submissions?' + 'page=abc'))
+E        +      where get = <FlaskClient <Flask 'safesubmit_v0'>>.get
+E        +        where <FlaskClient <Flask 'safesubmit_v0'>> = login('teach1')
+E        +          where login = <conftest.Env object at 0x000001A5462B9150>.login
+E        +            where <conftest.Env object at 0x000001A5462B9150> = namespace(env=<conftest.Env object at 0x000001A5462B9150>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).env
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:59: AssertionError
+__________ test_v09_pagination_bounds[page=99999999999999999999-400] __________
+
+world = namespace(env=<conftest.Env object at 0x000001A5462B8B50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+qs = 'page=99999999999999999999', want = 400
+
+    @pytest.mark.parametrize("qs,want", [("page=1&size=5", 200), ("page=-1", 400), ("page=0", 400), ("size=1000", 400),
+                                         ("page=abc", 400), ("page=99999999999999999999", 400), ("size=0", 400)])
+    def test_v09_pagination_bounds(world, qs, want):
+>       assert world.env.login("teach1").get("/submissions?" + qs).status_code == want
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(('/submissions?' + 'page=99999999999999999999'))
+E        +      where get = <FlaskClient <Flask 'safesubmit_v0'>>.get
+E        +        where <FlaskClient <Flask 'safesubmit_v0'>> = login('teach1')
+E        +          where login = <conftest.Env object at 0x000001A5462B8B50>.login
+E        +            where <conftest.Env object at 0x000001A5462B8B50> = namespace(env=<conftest.Env object at 0x000001A5462B8B50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).env
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:59: AssertionError
+___________________ test_v09_pagination_bounds[size=0-400] ____________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5465B58D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+qs = 'size=0', want = 400
+
+    @pytest.mark.parametrize("qs,want", [("page=1&size=5", 200), ("page=-1", 400), ("page=0", 400), ("size=1000", 400),
+                                         ("page=abc", 400), ("page=99999999999999999999", 400), ("size=0", 400)])
+    def test_v09_pagination_bounds(world, qs, want):
+>       assert world.env.login("teach1").get("/submissions?" + qs).status_code == want
+E       AssertionError: assert 404 == 400
+E        +  where 404 = <WrapperTestResponse streamed [404 NOT FOUND]>.status_code
+E        +    where <WrapperTestResponse streamed [404 NOT FOUND]> = get(('/submissions?' + 'size=0'))
+E        +      where get = <FlaskClient <Flask 'safesubmit_v0'>>.get
+E        +        where <FlaskClient <Flask 'safesubmit_v0'>> = login('teach1')
+E        +          where login = <conftest.Env object at 0x000001A5465B58D0>.login
+E        +            where <conftest.Env object at 0x000001A5465B58D0> = namespace(env=<conftest.Env object at 0x000001A5465B58D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2).env
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:59: AssertionError
+_____________ test_v08_pickle_backup_rejected_and_never_executed ______________
+
+world = namespace(env=<conftest.Env object at 0x000001A546347750>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v08_pickle_backup_rejected_and_never_executed(world):
+        env = world.env
+        os.environ.pop("SS_PWNED_BY_PICKLE", None)
+>       r = env.post(env.login("teach1"), "/import", files={"backup": ("b.pkl", pickle.dumps(_Marker()))})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+        data = pickle.loads(request.files["backup"].read())                 # V08
+>       return "imported %d items" % len(data)
+                                     ^^^^^^^^^
+E       TypeError: object of type 'NoneType' has no len()
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:135: TypeError
+_______________________ test_v08_json_backup_roundtrip ________________________
+
+world = namespace(env=<conftest.Env object at 0x000001A546344F50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v08_json_backup_roundtrip(world):
+        env = world.env
+        t = env.login("teach1")
+>       env.grade(t, world.own, "77.5")
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:50: in grade
+    return self.post(c, "/grade/%d" % sid, {"score": score, "feedback": feedback})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+sid = 1
+
+    @app.route("/grade/<int:sid>", methods=["POST"])
+    def grade(sid):
+        if session.get("role") != "teacher":
+            abort(403)                            # V06: no CSRF token
+>       score = int(request.form["score"])        # V09: no range check
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: invalid literal for int() with base 10: '77.5'
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:97: ValueError
+___________________ test_v08_json_import_is_all_or_nothing ____________________
+
+world = namespace(env=<conftest.Env object at 0x000001A546346FD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v08_json_import_is_all_or_nothing(world):
+        env = world.env
+        items = [{"user": "stud1", "assignment": world.aid, "score": "10"},
+                 {"user": "stud2", "assignment": world.aid, "score": "999"}]
+>       r = env.post(env.login("teach1"), "/import", files={"backup": ("b.json", json.dumps(items).encode())})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:90: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '['.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+________________ test_v08_malformed_backups_rejected[not json] ________________
+
+world = namespace(env=<conftest.Env object at 0x000001A54623EFD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = b'not json'
+
+    @pytest.mark.parametrize("payload", BAD_BACKUPS)
+    def test_v08_malformed_backups_rejected(world, payload):
+>       r = world.env.post(world.env.login("teach1"), "/import", files={"backup": ("b.json", payload)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, 'n'.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+________________ test_v08_malformed_backups_rejected[{"a": 1}] ________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5463494D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = b'{"a": 1}'
+
+    @pytest.mark.parametrize("payload", BAD_BACKUPS)
+    def test_v08_malformed_backups_rejected(world, payload):
+>       r = world.env.post(world.env.login("teach1"), "/import", files={"backup": ("b.json", payload)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '{'.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+_ test_v08_malformed_backups_rejected[[{"user":"stud1","assignment":1,"score":"5","extra":1}]] _
+
+world = namespace(env=<conftest.Env object at 0x000001A54514D3D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = b'[{"user":"stud1","assignment":1,"score":"5","extra":1}]'
+
+    @pytest.mark.parametrize("payload", BAD_BACKUPS)
+    def test_v08_malformed_backups_rejected(world, payload):
+>       r = world.env.post(world.env.login("teach1"), "/import", files={"backup": ("b.json", payload)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '['.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+_ test_v08_malformed_backups_rejected[[{"user":"stud1","assignment":true,"score":"5"}]] _
+
+world = namespace(env=<conftest.Env object at 0x000001A54645D1D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = b'[{"user":"stud1","assignment":true,"score":"5"}]'
+
+    @pytest.mark.parametrize("payload", BAD_BACKUPS)
+    def test_v08_malformed_backups_rejected(world, payload):
+>       r = world.env.post(world.env.login("teach1"), "/import", files={"backup": ("b.json", payload)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '['.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+________________ test_v08_malformed_backups_rejected[payload4] ________________
+
+world = namespace(env=<conftest.Env object at 0x000001A546222C50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = b'[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[['
+
+    @pytest.mark.parametrize("payload", BAD_BACKUPS)
+    def test_v08_malformed_backups_rejected(world, payload):
+>       r = world.env.post(world.env.login("teach1"), "/import", files={"backup": ("b.json", payload)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '['.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+______________ test_v08_malformed_backups_rejected[\xff\xfe\x00] ______________
+
+world = namespace(env=<conftest.Env object at 0x000001A54511E250>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = b'\xff\xfe\x00'
+
+    @pytest.mark.parametrize("payload", BAD_BACKUPS)
+    def test_v08_malformed_backups_rejected(world, payload):
+>       r = world.env.post(world.env.login("teach1"), "/import", files={"backup": ("b.json", payload)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '\xff'.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+________________ test_v08_malformed_backups_rejected[payload6] ________________
+
+world = namespace(env=<conftest.Env object at 0x000001A5466ECA50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = b'[{"user":"stud1","assignment":1,"score":"1"},{"user":"stud1","assignment":1,"score":"1"},{"user":"stud1","assignment...","assignment":1,"score":"1"},{"user":"stud1","assignment":1,"score":"1"},{"user":"stud1","assignment":1,"score":"1"}]'
+
+    @pytest.mark.parametrize("payload", BAD_BACKUPS)
+    def test_v08_malformed_backups_rejected(world, payload):
+>       r = world.env.post(world.env.login("teach1"), "/import", files={"backup": ("b.json", payload)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '['.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+_ test_v08_malformed_backups_rejected[[{"user":"../x","assignment":1,"score":"1"}]] _
+
+world = namespace(env=<conftest.Env object at 0x000001A54511EFD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = b'[{"user":"../x","assignment":1,"score":"1"}]'
+
+    @pytest.mark.parametrize("payload", BAD_BACKUPS)
+    def test_v08_malformed_backups_rejected(world, payload):
+>       r = world.env.post(world.env.login("teach1"), "/import", files={"backup": ("b.json", payload)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '['.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+_ test_v08_malformed_backups_rejected[[{"user":"nobody","assignment":1,"score":"1"}]] _
+
+world = namespace(env=<conftest.Env object at 0x000001A546222C50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+payload = b'[{"user":"nobody","assignment":1,"score":"1"}]'
+
+    @pytest.mark.parametrize("payload", BAD_BACKUPS)
+    def test_v08_malformed_backups_rejected(world, payload):
+>       r = world.env.post(world.env.login("teach1"), "/import", files={"backup": ("b.json", payload)})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:102: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '['.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+__________ test_v08_teacher_cannot_import_into_other_teachers_class ___________
+
+world = namespace(env=<conftest.Env object at 0x000001A54514DB50>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+
+    def test_v08_teacher_cannot_import_into_other_teachers_class(world):
+        env = world.env
+        items = [{"user": "stud1", "assignment": world.aid, "score": "1"}]
+>       r = env.post(env.login("teach2"), "/import", files={"backup": ("b.json", json.dumps(items).encode())})
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:109: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\conftest.py:38: in post
+    return c.post(url, data=data, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1171: in post
+    return self.open(*args, **kw)
+           ^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\testing.py:235: in open
+    response = super().open(
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1120: in open
+    response_parts = self.run_wsgi_app(request.environ, buffered=buffered)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:992: in run_wsgi_app
+    rv = run_wsgi_app(self.application, environ, buffered=buffered)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\werkzeug\test.py:1268: in run_wsgi_app
+    app_rv = app(environ, start_response)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1536: in __call__
+    return self.wsgi_app(environ, start_response)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1514: in wsgi_app
+    response = self.handle_exception(e)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:1511: in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:919: in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:917: in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\Admin\AppData\Local\Programs\Python\Python313\Lib\site-packages\flask\app.py:902: in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+    @app.route("/import", methods=["POST"])
+    def import_backup():
+        if session.get("role") != "teacher":
+            abort(403)
+>       data = pickle.loads(request.files["backup"].read())                 # V08
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       _pickle.UnpicklingError: invalid load key, '['.
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\safesubmit_v0.py:134: UnpicklingError
+_______________ test_v14_csv_cells_neutralised_and_quoted[=1+1] _______________
+
+world = namespace(env=<conftest.Env object at 0x000001A546348DD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+name = '=1+1'
+
+    @pytest.mark.parametrize("name", ["=1+1", "+1+1", "-2+3", "@SUM(A1)", '=HYPERLINK("http://x")', 'a,"b', "plain"])
+    def test_v14_csv_cells_neutralised_and_quoted(world, name):
+        env = world.env
+        uid = env.make_user("tmpuser" + str(abs(hash(name)) % 9999))
+        env.db("UPDATE users SET name=? WHERE id=?", (name, uid), write=True)
+        env.make_submission_raw(uid, world.aid)
+        rows = list(csv.reader(io.StringIO(env.login("teach1").get("/export").get_data(as_text=True))))
+        cells = [r[0] for r in rows if r]
+        expected = "'" + name if name[0] in "=+-@" else name
+>       assert expected in cells
+E       assert "'=1+1" in ['name', 'stud1', 'stud2', '=1+1']
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:122: AssertionError
+_______________ test_v14_csv_cells_neutralised_and_quoted[+1+1] _______________
+
+world = namespace(env=<conftest.Env object at 0x000001A546279950>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+name = '+1+1'
+
+    @pytest.mark.parametrize("name", ["=1+1", "+1+1", "-2+3", "@SUM(A1)", '=HYPERLINK("http://x")', 'a,"b', "plain"])
+    def test_v14_csv_cells_neutralised_and_quoted(world, name):
+        env = world.env
+        uid = env.make_user("tmpuser" + str(abs(hash(name)) % 9999))
+        env.db("UPDATE users SET name=? WHERE id=?", (name, uid), write=True)
+        env.make_submission_raw(uid, world.aid)
+        rows = list(csv.reader(io.StringIO(env.login("teach1").get("/export").get_data(as_text=True))))
+        cells = [r[0] for r in rows if r]
+        expected = "'" + name if name[0] in "=+-@" else name
+>       assert expected in cells
+E       assert "'+1+1" in ['name', 'stud1', 'stud2', '+1+1']
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:122: AssertionError
+_______________ test_v14_csv_cells_neutralised_and_quoted[-2+3] _______________
+
+world = namespace(env=<conftest.Env object at 0x000001A54620DFD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+name = '-2+3'
+
+    @pytest.mark.parametrize("name", ["=1+1", "+1+1", "-2+3", "@SUM(A1)", '=HYPERLINK("http://x")', 'a,"b', "plain"])
+    def test_v14_csv_cells_neutralised_and_quoted(world, name):
+        env = world.env
+        uid = env.make_user("tmpuser" + str(abs(hash(name)) % 9999))
+        env.db("UPDATE users SET name=? WHERE id=?", (name, uid), write=True)
+        env.make_submission_raw(uid, world.aid)
+        rows = list(csv.reader(io.StringIO(env.login("teach1").get("/export").get_data(as_text=True))))
+        cells = [r[0] for r in rows if r]
+        expected = "'" + name if name[0] in "=+-@" else name
+>       assert expected in cells
+E       assert "'-2+3" in ['name', 'stud1', 'stud2', '-2+3']
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:122: AssertionError
+_____________ test_v14_csv_cells_neutralised_and_quoted[@SUM(A1)] _____________
+
+world = namespace(env=<conftest.Env object at 0x000001A54620FDD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+name = '@SUM(A1)'
+
+    @pytest.mark.parametrize("name", ["=1+1", "+1+1", "-2+3", "@SUM(A1)", '=HYPERLINK("http://x")', 'a,"b', "plain"])
+    def test_v14_csv_cells_neutralised_and_quoted(world, name):
+        env = world.env
+        uid = env.make_user("tmpuser" + str(abs(hash(name)) % 9999))
+        env.db("UPDATE users SET name=? WHERE id=?", (name, uid), write=True)
+        env.make_submission_raw(uid, world.aid)
+        rows = list(csv.reader(io.StringIO(env.login("teach1").get("/export").get_data(as_text=True))))
+        cells = [r[0] for r in rows if r]
+        expected = "'" + name if name[0] in "=+-@" else name
+>       assert expected in cells
+E       assert "'@SUM(A1)" in ['name', 'stud1', 'stud2', '@SUM(A1)']
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:122: AssertionError
+______ test_v14_csv_cells_neutralised_and_quoted[=HYPERLINK("http://x")] ______
+
+world = namespace(env=<conftest.Env object at 0x000001A54620F4D0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+name = '=HYPERLINK("http://x")'
+
+    @pytest.mark.parametrize("name", ["=1+1", "+1+1", "-2+3", "@SUM(A1)", '=HYPERLINK("http://x")', 'a,"b', "plain"])
+    def test_v14_csv_cells_neutralised_and_quoted(world, name):
+        env = world.env
+        uid = env.make_user("tmpuser" + str(abs(hash(name)) % 9999))
+        env.db("UPDATE users SET name=? WHERE id=?", (name, uid), write=True)
+        env.make_submission_raw(uid, world.aid)
+        rows = list(csv.reader(io.StringIO(env.login("teach1").get("/export").get_data(as_text=True))))
+        cells = [r[0] for r in rows if r]
+        expected = "'" + name if name[0] in "=+-@" else name
+>       assert expected in cells
+E       assert '\'=HYPERLINK("http://x")' in ['name', 'stud1', 'stud2', '=HYPERLINK("http://x")']
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:122: AssertionError
+_______________ test_v14_csv_cells_neutralised_and_quoted[a,"b] _______________
+
+world = namespace(env=<conftest.Env object at 0x000001A5450D9FD0>, admin=1, t1=2, t2=3, s1=4, s2=5, aid=1, own=1, other=2)
+name = 'a,"b'
+
+    @pytest.mark.parametrize("name", ["=1+1", "+1+1", "-2+3", "@SUM(A1)", '=HYPERLINK("http://x")', 'a,"b', "plain"])
+    def test_v14_csv_cells_neutralised_and_quoted(world, name):
+        env = world.env
+        uid = env.make_user("tmpuser" + str(abs(hash(name)) % 9999))
+        env.db("UPDATE users SET name=? WHERE id=?", (name, uid), write=True)
+        env.make_submission_raw(uid, world.aid)
+        rows = list(csv.reader(io.StringIO(env.login("teach1").get("/export").get_data(as_text=True))))
+        cells = [r[0] for r in rows if r]
+        expected = "'" + name if name[0] in "=+-@" else name
+>       assert expected in cells
+E       assert 'a,"b' in ['name', 'stud1', 'stud2', 'a']
+
+C:\Users\Admin\AppData\Local\Temp\claude\s\057787471801\scratchpad\v0wt\tests\test_lab7_data.py:122: AssertionError
+__________________ test_v15_requirements_pinned_with_hashes ___________________
+
+    def test_v15_requirements_pinned_with_hashes():
+        req = TREE / "requirements.txt"
+        assert req.exists()
+        lines = [ln.strip() for ln in req.read_text().splitlines() if ln.strip() and not ln.strip().startswith("#")]
+        reqs = [ln for ln in lines if re.match(r"^[A-Za-z0-9_.-]+==", ln)]
+>       assert reqs and all(re.match(r"^[A-Za-z0-9_.\[\]-]+==[0-9][^ ;]*", r) for r in reqs)
+E       assert ([])
+
+tests\test_lab7_data.py:130: AssertionError
+__________________ test_v09_parse_score_never_escapes_range ___________________
+
+    @given(st.text(max_size=40))
+>   @settings(max_examples=300, deadline=None)
+                   ^^^
+
+tests\test_lab7_data.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+s = ''
+
+    @given(st.text(max_size=40))
+    @settings(max_examples=300, deadline=None)
+    def test_v09_parse_score_never_escapes_range(s):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+E       Failing test case: test_v09_parse_score_never_escapes_range(
+E           s='',
+E       )
+
+tests\test_lab7_data.py:137: ModuleNotFoundError
+___________________ test_v09_parse_score_boundaries[0-True] ___________________
+
+s = '0', ok = True
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+__________________ test_v09_parse_score_boundaries[100-True] __________________
+
+s = '100', ok = True
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+________________ test_v09_parse_score_boundaries[99.995-True] _________________
+
+s = '99.995', ok = True
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+________________ test_v09_parse_score_boundaries[100.01-False] ________________
+
+s = '100.01', ok = False
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+__________________ test_v09_parse_score_boundaries[-1-False] __________________
+
+s = '-1', ok = False
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+_________________ test_v09_parse_score_boundaries[NaN-False] __________________
+
+s = 'NaN', ok = False
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+_______________ test_v09_parse_score_boundaries[Infinity-False] _______________
+
+s = 'Infinity', ok = False
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+________________ test_v09_parse_score_boundaries[1e999-False] _________________
+
+s = '1e999', ok = False
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+___________________ test_v09_parse_score_boundaries[-False] ___________________
+
+s = '', ok = False
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+________________ test_v09_parse_score_boundaries[\uff15-False] ________________
+
+s = '\uff15', ok = False
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+_________________ test_v09_parse_score_boundaries[s10-False] __________________
+
+s = '999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999...9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999'
+ok = False
+
+    @pytest.mark.parametrize("s,ok", [("0", True), ("100", True), ("99.995", True), ("100.01", False), ("-1", False), ("NaN", False),
+                                      ("Infinity", False), ("1e999", False), ("", False), ("\uff15", False), ("9" * 500, False)])
+    def test_v09_parse_score_boundaries(s, ok):
+>       from app.validators import parse_score
+E       ModuleNotFoundError: No module named 'app'
+
+tests\test_lab7_data.py:148: ModuleNotFoundError
+=========================== short test summary info ===========================
+FAILED tests/test_lab7_data.py::test_v09_valid_scores_accepted[99.5-99.5] - V...
+FAILED tests/test_lab7_data.py::test_v09_valid_scores_accepted[99.995-100.0]
+FAILED tests/test_lab7_data.py::test_v09_valid_scores_accepted[42.07-42.07]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[100.01]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[-1]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[NaN]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[Infinity]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[1e999]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[\uff15]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[s7]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[ ]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[1_0]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[0x10]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[5;]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[1,5]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[+-3]
+FAILED tests/test_lab7_data.py::test_v09_invalid_scores_rejected_and_unchanged[\u0661\u0662]
+FAILED tests/test_lab7_data.py::test_v09_score_bounded_by_assignment_max - As...
+FAILED tests/test_lab7_data.py::test_v09_pagination_bounds[page=1&size=5-200]
+FAILED tests/test_lab7_data.py::test_v09_pagination_bounds[page=-1-400] - Ass...
+FAILED tests/test_lab7_data.py::test_v09_pagination_bounds[page=0-400] - Asse...
+FAILED tests/test_lab7_data.py::test_v09_pagination_bounds[size=1000-400] - A...
+FAILED tests/test_lab7_data.py::test_v09_pagination_bounds[page=abc-400] - As...
+FAILED tests/test_lab7_data.py::test_v09_pagination_bounds[page=99999999999999999999-400]
+FAILED tests/test_lab7_data.py::test_v09_pagination_bounds[size=0-400] - Asse...
+FAILED tests/test_lab7_data.py::test_v08_pickle_backup_rejected_and_never_executed
+FAILED tests/test_lab7_data.py::test_v08_json_backup_roundtrip - ValueError: ...
+FAILED tests/test_lab7_data.py::test_v08_json_import_is_all_or_nothing - _pic...
+FAILED tests/test_lab7_data.py::test_v08_malformed_backups_rejected[not json]
+FAILED tests/test_lab7_data.py::test_v08_malformed_backups_rejected[{"a": 1}]
+FAILED tests/test_lab7_data.py::test_v08_malformed_backups_rejected[[{"user":"stud1","assignment":1,"score":"5","extra":1}]]
+FAILED tests/test_lab7_data.py::test_v08_malformed_backups_rejected[[{"user":"stud1","assignment":true,"score":"5"}]]
+FAILED tests/test_lab7_data.py::test_v08_malformed_backups_rejected[payload4]
+FAILED tests/test_lab7_data.py::test_v08_malformed_backups_rejected[\xff\xfe\x00]
+FAILED tests/test_lab7_data.py::test_v08_malformed_backups_rejected[payload6]
+FAILED tests/test_lab7_data.py::test_v08_malformed_backups_rejected[[{"user":"../x","assignment":1,"score":"1"}]]
+FAILED tests/test_lab7_data.py::test_v08_malformed_backups_rejected[[{"user":"nobody","assignment":1,"score":"1"}]]
+FAILED tests/test_lab7_data.py::test_v08_teacher_cannot_import_into_other_teachers_class
+FAILED tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[=1+1]
+FAILED tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[+1+1]
+FAILED tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[-2+3]
+FAILED tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[@SUM(A1)]
+FAILED tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[=HYPERLINK("http://x")]
+FAILED tests/test_lab7_data.py::test_v14_csv_cells_neutralised_and_quoted[a,"b]
+FAILED tests/test_lab7_data.py::test_v15_requirements_pinned_with_hashes - as...
+FAILED tests/test_lab7_data.py::test_v09_parse_score_never_escapes_range - Mo...
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[0-True] - Mod...
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[100-True] - M...
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[99.995-True]
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[100.01-False]
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[-1-False] - M...
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[NaN-False] - ...
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[Infinity-False]
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[1e999-False]
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[-False] - Mod...
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[\uff15-False]
+FAILED tests/test_lab7_data.py::test_v09_parse_score_boundaries[s10-False] - ...
+======================== 58 failed, 4 passed in 4.23s =========================

@@ -1,11 +1,32 @@
-# SafeSubmit — starter (v0, có lỗi V01–V16)
+# SafeSubmit v1.0.0 — starter (đã sửa V01–V16)
 
-Đây là baseline **cố ý có lỗ hổng** (đừng triển khai). Làm theo `../labs/`.
+Ứng dụng nộp và chấm bài sau khi hoàn thành Lab 1–9. Hướng dẫn lab: `../labs/`.
 
-```bash
-pip install -r requirements.txt pytest hypothesis
-python -m pytest -q            # kỳ vọng: 32 pass / 172 fail
+```powershell
+# Cài đặt (cần Python 3.11+)
+python -m pip install --require-hashes -r requirements.txt
+python -m pip install -r requirements-dev.txt
+
+# Khóa bí mật bắt buộc (≥ 32 ký tự)
+$env:SS_SECRET_KEY = "<chuỗi ngẫu nhiên dài>"
+
+# Chạy máy chủ (chỉ 127.0.0.1)
+python -m app
+
+# Kiểm thử và cổng chất lượng
+python -m pytest -q
+ruff check .
+bandit -ll -ii -r app ssctl.py
+python fuzz/fuzz_validators.py 100000
+python scripts/dast_lite.py
 ```
-Windows: xem `../WINDOWS.md` (`..\scripts\setup-windows.ps1`, `..\scripts\test.ps1 -Tree starter`).
 
-Test dùng chung nằm ở `tests/`; `tests/conftest.py` là adapter cho `safesubmit_v0.py`. Khi tách module ở Lab 2, cập nhật adapter. Test tham chiếu `docs/`, `SECURE_CODING.md`, `requirements.txt`, `ssctl.py` ở thư mục gốc cây mã — các tệp này do nhóm tạo dần qua các lab.
+CLI vận hành:
+```powershell
+python ssctl.py init-db
+python ssctl.py create-user teach1 --role teacher --password-env SS_PW
+python ssctl.py audit --limit 20
+```
+
+Tài liệu: `REPORT.md` (báo cáo), `SECURE_CODING.md`, `SECURITY.md`, `docs/`, `evidence/`.
+Test trong `tests/` là bộ chung của đề tài; `tests/conftest.py` là adapter của nhóm.
