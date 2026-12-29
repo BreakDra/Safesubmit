@@ -1,0 +1,17 @@
+id,mo_ta,tai_san,P,T,diem,muc,bien_phap,lab,trang_thai,ma_loi
+R01,SQL injection đăng nhập và tìm kiếm,users/submissions,3,3,9,Cao,Tham số hóa; LIKE escape,4,Mở (v0),V01
+R02,XSS ghi chú/nhận xét/tìm kiếm/tên tệp,phiên giáo viên,3,3,9,Cao,Autoescape; CSP,4,Mở (v0),V02
+R03,Mật khẩu MD5 không muối,users,3,3,9,Cao,scrypt; migrate khi đăng nhập,5,Mở (v0),V03
+R04,Path traversal tải về/tên tệp,hệ tệp máy chủ,2,3,6,Cao,resolve_inside; tên do máy chủ sinh,3,Mở (v0),V04
+R05,IDOR xem/tải bài người khác,bài nộp,3,3,9,Cao,get_submission_or_404,5,Mở (v0),V05
+R06,Thiếu CSRF khi chấm,điểm,2,3,6,Trung bình,Token CSRF,5,Mở (v0),V06
+R07,TOCTOU khi lưu tệp,hệ tệp,2,2,4,Trung bình,O_CREAT|O_EXCL,6,Mở (v0),V07
+R08,Deserialize pickle sao lưu,máy chủ,2,3,6,Cao,JSON có lược đồ,7,Mở (v0),V08
+R09,Điểm không kiểm miền,điểm,3,2,6,Trung bình,parse_score; kiểm max_score,7,Mở (v0),V09
+R10,debug=True,cấu hình/máy chủ,2,3,6,Cao,Bỏ debug; bind 127.0.0.1,8/9,Mở (v0),V10
+R11,Khóa "dev" và cookie trần,phiên,3,3,9,Cao,Khóa từ env; cờ cookie,5,Mở (v0),V11
+R12,Đua giới hạn 3 lần nộp,bài nộp,2,2,4,Trung bình,BEGIN IMMEDIATE; UNIQUE,6,Mở (v0),V12
+R13,Tải lên không giới hạn loại/cỡ,máy chủ,3,2,6,Trung bình,Danh sách trắng; magic; 5 MiB,6,Mở (v0),V13
+R14,CSV injection,máy giáo viên,2,2,4,Trung bình,csv_cell,7,Mở (v0),V14
+R15,Phụ thuộc không ghim/không quét CVE,chuỗi cung ứng,2,2,4,Trung bình,requirements hash; pip-audit,7,Mở (v0),V15
+R16,str.format với mẫu người dùng,khóa phiên,2,3,6,Cao,string.Template,3,Mở (v0),V16

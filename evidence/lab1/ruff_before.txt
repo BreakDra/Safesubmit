@@ -1,0 +1,144 @@
+E401 [*] Multiple imports on one line
+ --> safesubmit_v0.py:3:1
+  |
+1 | """SafeSubmit v0 - DELIBERATELY VULNERABLE baseline for teaching only.
+2 | Do NOT deploy. Every defect is tagged V01..V16 (see the assignment guide)."""
+3 | import csv, hashlib, io, os, pickle, sqlite3
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+4 | from flask import Flask, request, session, send_file, abort, Response
+  |
+help: Split imports
+  |
+2 | Do NOT deploy. Every defect is tagged V01..V16 (see the assignment guide)."""
+  - import csv, hashlib, io, os, pickle, sqlite3
+3 + import csv
+4 + import hashlib
+5 + import io
+6 + import os
+7 + import pickle
+8 + import sqlite3
+9 | from flask import Flask, request, session, send_file, abort, Response
+  |
+
+F401 [*] `csv` imported but unused
+ --> safesubmit_v0.py:3:8
+  |
+1 | """SafeSubmit v0 - DELIBERATELY VULNERABLE baseline for teaching only.
+2 | Do NOT deploy. Every defect is tagged V01..V16 (see the assignment guide)."""
+3 | import csv, hashlib, io, os, pickle, sqlite3
+  |        ^^^
+4 | from flask import Flask, request, session, send_file, abort, Response
+  |
+help: Remove unused import
+  |
+2 | Do NOT deploy. Every defect is tagged V01..V16 (see the assignment guide)."""
+  - import csv, hashlib, io, os, pickle, sqlite3
+3 + import hashlib, os, pickle, sqlite3
+4 | from flask import Flask, request, session, send_file, abort, Response
+  |
+
+F401 [*] `io` imported but unused
+ --> safesubmit_v0.py:3:22
+  |
+1 | """SafeSubmit v0 - DELIBERATELY VULNERABLE baseline for teaching only.
+2 | Do NOT deploy. Every defect is tagged V01..V16 (see the assignment guide)."""
+3 | import csv, hashlib, io, os, pickle, sqlite3
+  |                      ^^
+4 | from flask import Flask, request, session, send_file, abort, Response
+  |
+help: Remove unused import
+  |
+2 | Do NOT deploy. Every defect is tagged V01..V16 (see the assignment guide)."""
+  - import csv, hashlib, io, os, pickle, sqlite3
+3 + import hashlib, os, pickle, sqlite3
+4 | from flask import Flask, request, session, send_file, abort, Response
+  |
+
+S105 Possible hardcoded password assigned to: "secret_key"
+ --> safesubmit_v0.py:7:18
+  |
+6 | app = Flask(__name__)
+7 | app.secret_key = "dev"                        # V11: hard-coded weak secret
+  |                  ^^^^^
+8 | DB = os.environ.get("SS_DB", "safesubmit.db")
+9 | UPLOADS = "uploads"
+  |
+
+S324 Probable use of insecure hash functions in `hashlib`: `md5`
+  --> safesubmit_v0.py:47:22
+   |
+45 |     c = db()
+46 |     c.execute("INSERT INTO users(name,pw,role) VALUES(?,?,?)",
+47 |               (name, hashlib.md5(pw.encode()).hexdigest(), "student"))  # V03
+   |                      ^^^^^^^^^^^
+48 |     c.commit()
+49 |     return "ok"
+   |
+
+S608 Possible SQL injection vector through string-based query construction
+  --> safesubmit_v0.py:55:9
+   |
+53 |   def login():
+54 |       name, pw = request.form["name"], request.form["pw"]
+55 |       q = "SELECT * FROM users WHERE name='%s' AND pw='%s'" % (
+   |  _________^
+56 | |         name, hashlib.md5(pw.encode()).hexdigest())                     # V01
+   | |___________________________________________________^
+57 |       row = db().execute(q).fetchone()
+58 |       if row is None:
+   |
+
+S324 Probable use of insecure hash functions in `hashlib`: `md5`
+  --> safesubmit_v0.py:56:15
+   |
+54 |     name, pw = request.form["name"], request.form["pw"]
+55 |     q = "SELECT * FROM users WHERE name='%s' AND pw='%s'" % (
+56 |         name, hashlib.md5(pw.encode()).hexdigest())                     # V01
+   |               ^^^^^^^^^^^
+57 |     row = db().execute(q).fetchone()
+58 |     if row is None:
+   |
+
+E501 Line too long (90 > 88)
+  --> safesubmit_v0.py:60:89
+   |
+58 |     if row is None:
+59 |         return "bad credentials", 401
+60 |     session["uid"], session["role"], session["name"] = row["id"], row["role"], row["name"]
+   |                                                                                         ^^
+61 |     return "ok"                               # V11: no cookie flags
+   |
+
+S608 Possible SQL injection vector through string-based query construction
+   --> safesubmit_v0.py:113:12
+    |
+111 |   def search():
+112 |       q = request.args.get("q", "")
+113 |       sql = ("SELECT s.id, u.name FROM submissions s JOIN users u ON s.uid=u.id "
+    |  ____________^
+114 | |            "WHERE u.name LIKE '%" + q + "%'")                           # V01
+    | |____________________________________________^
+115 |       rows = db().execute(sql).fetchall()
+116 |       return page("Results for: " + q + "<br>"
+    |
+
+S301 `pickle` and modules that wrap it can be unsafe when used to deserialize untrusted data, possible security issue
+   --> safesubmit_v0.py:134:12
+    |
+132 |     if session.get("role") != "teacher":
+133 |         abort(403)
+134 |     data = pickle.loads(request.files["backup"].read())                 # V08
+    |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+135 |     return "imported %d items" % len(data)
+    |
+
+S201 Use of `debug=True` in Flask app detected
+   --> safesubmit_v0.py:146:13
+    |
+144 | if __name__ == "__main__":
+145 |     init_db()
+146 |     app.run(debug=True)                       # V10: debug console + verbose errors
+    |             ^^^^^^^^^^
+
+Found 11 errors.
+[*] 3 fixable with `--fix`.
